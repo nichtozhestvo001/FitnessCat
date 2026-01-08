@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>KittenFit - Sign In</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#63afe9",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111a21",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style type="text/css">
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+        .dark .form-input::placeholder {
+            color: #6b7280;
+        }
+        .form-input {
+            background-color: #e5e7eb;
+            color: #1f2937;
+        }
+        .dark .form-input {
+            background-color: #374151;
+            color: #f9fafb;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+    <div class="flex flex-col min-h-screen">
+        <header class="border-b border-gray-200 dark:border-gray-700">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center gap-3">
+                        <svg class="h-8 w-8 text-primary" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd" d="M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2ZM10.7303 16.963C10.2643 17.429 9.51168 17.429 9.04568 16.963C8.57968 16.497 8.57968 15.7443 9.04568 15.2783L11.324 13H6.5C5.83695 13 5.3 12.463 5.3 11.8C5.3 11.137 5.83695 10.6 6.5 10.6H11.324L9.04568 8.32168C8.57968 7.85568 8.57968 7.10302 9.04568 6.63702C9.51168 6.17102 10.2643 6.17102 10.7303 6.63702L15.397 11.3037C15.863 11.7697 15.863 12.5223 15.397 12.9883L10.7303 16.963Z" fill-rule="evenodd"></path>
+                        </svg>
+                        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">KittenFit</h1>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+            <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="w-full max-w-md mx-auto lg:mx-0">
+                    <div class="text-center lg:text-left">
+                        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">Sign In to Your Account</h2>
+                    </div>
+                    <form action="" class="mt-8 space-y-6" method="POST">  <!-- action="" для текущей страницы -->
+                        {% csrf_token %}  <!-- Добавлено: CSRF токен -->
+                        <div class="rounded-lg shadow-sm -space-y-px">
+                            <div>
+                                <label class="sr-only" for="email-address">Email address</label>
+                                <input autocomplete="email" class="form-input appearance-none rounded-none relative block w-full px-3 py-4 border border-gray-300 dark:border-gray-600 placeholder-gray-500 dark:placeholder-gray-400 rounded-t-lg focus:outline-none focus:ring-primary focus:border-primary focus:z-10 text-base" id="email-address" name="email" placeholder="Email address" required="" type="email"/>
+                            </div>
+                            <div>
+                                <label class="sr-only" for="password">Password</label>
+                                <input autocomplete="current-password" class="form-input appearance-none rounded-none relative block w-full px-3 py-4 border border-gray-300 dark:border-gray-600 placeholder-gray-500 dark:placeholder-gray-400 rounded-b-lg focus:outline-none focus:ring-primary focus:border-primary focus:z-10 text-base" id="password" name="password" placeholder="Password" required="" type="password"/>
+                            </div>
+                        </div>
+                        <p class="text-sm text-red-600 dark:text-red-500" id="form-error" style="display: none;">Invalid email or password.</p>  <!-- Оставили для ошибок -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                            </div>
+                            <div class="text-sm">
+                                <a class="font-medium text-primary hover:text-primary/80" href="#">
+                                    Forgot Password?
+                                </a>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-base font-medium rounded-lg text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary" type="submit">
+                                Sign In
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="hidden lg:flex justify-center items-center relative">
+                    <img alt="A cute cat with its paw resting on a sign-in button." class="rounded-xl object-cover h-[500px] w-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMmgEe0iIq2O1Ues4jQLnpvZydyIVBwUo1Ab5toFgZd-UCgEcNAETGYOe0ueKyU3gyBw_6WFY1ilWRATFEv-BCTHW8Qs3vF1BiTO6Gh2cAU6WMefTkRLKcpM3wLzq6iM9wGAqtomoumrXshc06N3m2TGZ0K8fBd-TADz0InKFf8KSSy8147sfmgY6LX7lusP2vsQCxmgvZIZBlc3wzGHNBVf_A-DNKdXsKACoeguukHdxEI28GmWbQQpQROpRs4pBrLdKGYgKKP0Yq"/>
+                    <div class="absolute bottom-20 -right-5 transform translate-x-1/4 translate-y-1/4">
+                        <span class="text-8xl" style="transform: rotate(20deg); display: inline-block;">🐾</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer class="bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-700">
+            <div class="container mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center">
+                <p class="text-sm text-gray-500 dark:text-gray-400">
+                    Don't have an account?
+                    <a class="font-medium text-primary hover:text-primary/80" href="{% url 'register' %}">Create Account</a>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    {% if messages %}
+    <script>
+        var errorP = document.getElementById('form-error');
+        errorP.textContent = '{{ messages.0 }}';
+        errorP.style.display = 'block';
+    </script>
+    {% endif %}
+</body>
+</html>

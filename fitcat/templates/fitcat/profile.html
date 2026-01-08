@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль - FitCat</title>
+</head>
+<body>
+    <h1>Профиль</h1>
+    <p>Email: {{ user_data.user.email }}</p>
+    <p>Рост: {{ user_data.height }} см</p>
+    <p>Вес: {{ user_data.weight }} кг</p>
+    <p>Возраст: {{ user_data.age }}</p>
+    <p>Пол: {{ user_data.gender }}</p>
+    <p>Цель: {{ user_data.goal }}</p>
+    <p>BMI: {{ bmi }}</p>
+    <p>Стрик: {{ streak }} дней</p>
+    <a href="{% url 'logout' %}">Выйти</a><br>
+    <a href="{% url 'home' %}">Назад на главную</a>
+</body>
+</html>

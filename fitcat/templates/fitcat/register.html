@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>FitCat - Tell Us About Yourself</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#63afe9",
+                "background-light": "#f6f7f8",
+                "background-dark": "#111a21",
+              },
+              fontFamily: {
+                "display": ["Plus Jakarta Sans"]
+              },
+              borderRadius: {
+                "DEFAULT": "0.5rem",
+                "lg": "1rem",
+                "xl": "1.5rem",
+                "full": "9999px"
+              },
+            },
+          },
+        }
+      </script>
+    <style>
+        .form-radio:checked {
+          background-color: #63afe9;
+          border-color: #63afe9;
+        }
+        .form-radio:checked:after {
+          background-color: white;
+          transform: scale(0.5);
+        }
+      </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-[#182733] dark:text-[#f6f7f8]">
+    <div class="flex flex-col min-h-screen">
+        <header class="border-b border-primary/20 dark:border-primary/30">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_6_535)">
+                            <path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill="currentColor" fill-rule="evenodd"></path>
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_6_535">
+                                <rect fill="white" height="48" width="48"></rect>
+                            </clipPath>
+                        </defs>
+                    </svg>
+                    <h1 class="text-xl font-bold">FitCat</h1>
+                </div>
+            </nav>
+        </header>
+        <main class="flex-grow container mx-auto px-6 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="w-full max-w-lg mx-auto">
+                    <h2 class="text-4xl font-bold mb-8 text-center lg:text-left">Tell Us About Yourself</h2>
+                    <form class="space-y-6" method="post">
+                        {% csrf_token %}
+                        <!-- Добавлено: Поля для email и пароля -->
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="email">Email</label>
+                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="email" name="email" placeholder="e.g. example@email.com" type="email" required/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="password1">Password</label>
+                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="password1" name="password1" placeholder="Enter password" type="password" required/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="password2">Confirm Password</label>
+                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="password2" name="password2" placeholder="Confirm password" type="password" required/>
+                        </div>
+                        {% if form.errors %}
+                            <div class="text-red-600 dark:text-red-500 text-sm">
+                                {% for field in form %}
+                                    {% for error in field.errors %}
+                                        <p>{{ error }}</p>
+                                    {% endfor %}
+                                {% endfor %}
+                                {% for error in form.non_field_errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-1" for="height">Height (cm)</label>
+                                <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="height" name="height" placeholder="e.g. 175" type="number" required/>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1" for="weight">Weight (kg)</label>
+                                <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="weight" name="weight" placeholder="e.g. 70" type="number" required/>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="age">Age</label>
+                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="age" name="age" placeholder="e.g. 25" type="number" required/>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-medium mb-2">Gender</span>
+                            <div class="flex items-center gap-4">
+                                <label class="flex items-center cursor-pointer p-3 rounded-lg border border-primary/30 has-[:checked]:bg-primary/20 has-[:checked]:border-primary transition-colors w-full" for="male">
+                                    <input class="form-radio h-5 w-5 text-primary focus:ring-primary mr-3 appearance-none rounded-full border-2 border-primary/50 checked:after:content-[''] checked:after:block checked:after:h-full checked:after:w-full checked:after:rounded-full" id="male" name="gender" type="radio" value="Мужской" checked/>
+                                    <span>Male</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer p-3 rounded-lg border border-primary/30 has-[:checked]:bg-primary/20 has-[:checked]:border-primary transition-colors w-full" for="female">
+                                    <input class="form-radio h-5 w-5 text-primary focus:ring-primary mr-3 appearance-none rounded-full border-2 border-primary/50 checked:after:content-[''] checked:after:block checked:after:h-full checked:after:w-full checked:after:rounded-full" id="female" name="gender" type="radio" value="Женский"/>
+                                    <span>Female</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="goal">Goal</label>
+                            <select class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="goal" name="goal" required>
+                                <option value="Похудеть">Lose weight</option>
+                                <option value="Набрать мышцы">Gain muscle</option>
+                                <option value="Поддерживать форму">Maintain</option>
+                            </select>
+                        </div>
+                        <div class="pt-4 flex justify-between items-center">
+                            <button class="px-6 py-3 rounded-lg text-sm font-bold bg-primary/20 dark:bg-primary/30 text-primary hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors" type="button" onclick="window.history.back();">
+                                Back
+                            </button>
+                            <button class="px-6 py-3 rounded-lg text-sm font-bold bg-primary text-white hover:opacity-90 transition-opacity" type="submit">
+                                Save and Continue
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="hidden lg:flex flex-col items-center justify-center space-y-6">
+                    <div class="w-full max-w-sm h-auto aspect-square bg-center bg-no-repeat bg-cover rounded-xl" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCEUx760JF0chS_6scu7fa-XAbIVzkdw8-HJKkhcThALryVb9WnpggMCuLf-JFBDlwzON5VMq0TfxE8jZoX4JPqt1zjOqA4spHvxTJz-7Bifpy1XkGsGFf85Titr2FNssU5-kKarOr8K2CsTxYXzp2GRoCt9RcHL0noHV204I-bkiH5s7A1Rvc8opKK4B5ne3N-UojhKqk3Jl0SFmixoBD0v0gnnEB-Xg-m28H5UoLQx6IGeTlbOqqY0h9lv8Pxh9ywQIOe7vy37I7x");'></div>
+                    <p class="text-lg text-center font-medium">Kitten will help calculate your plan!</p>
+                </div>
+            </div>
+        </main>
+        <footer class="mt-auto py-4">
+            <div class="container mx-auto px-6 text-center text-sm text-primary/60">
+                © 2026 FitCat. All rights reserved.
+            </div>
+        </footer>
+    </div>
+
+    {% if messages %}
+    <script>
+        alert('{{ messages.0 }}');
+    </script>
+    {% endif %}
+</body>
+</html>

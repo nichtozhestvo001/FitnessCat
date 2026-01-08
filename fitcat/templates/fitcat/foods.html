@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог еды - FitCat</title>
+</head>
+<body>
+    <h1>Каталог еды</h1>
+    <ul>
+        {% for food in foods %}
+            <li>{{ food.name }} - {{ food.calories }} ккал</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'catalog' %}">Назад</a>
+</body>
+</html>

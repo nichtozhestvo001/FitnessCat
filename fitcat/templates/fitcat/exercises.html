@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог упражнений - FitCat</title>
+</head>
+<body>
+    <h1>Каталог упражнений</h1>
+    <ul>
+        {% for ex in exercises %}
+            <li><a href="{% url 'exercise_detail' idx=forloop.counter0 %}">{{ ex.name }}</a></li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'catalog' %}">Назад</a>
+</body>
+</html>
