@@ -1,13 +1,181 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Каталог - FitCat</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>FitCat - Catalog</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#63afe9",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111a21",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        };
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            input[type="checkbox"] {
+                --tw-border-opacity: 1;
+                border-color: theme(colors.primary / var(--tw-border-opacity));
+            }
+            input[type="checkbox"]:checked {
+                background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+            }
+        }
+    </style>
 </head>
-<body>
-    <h1>Выберите каталог</h1>
-    <a href="{% url 'exercises' %}">Каталог упражнений</a><br>
-    <a href="{% url 'foods' %}">Каталог еды</a><br>
-    <a href="{% url 'home' %}">Назад на главную</a>
+<body class="font-display bg-background-light dark:bg-background-dark min-h-screen">
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-primary/20 lg:bg-white lg:dark:bg-background-dark/50 lg:min-h-screen">
+            <div class="flex items-center gap-3 whitespace-nowrap px-6 py-5 border-b border-primary/10">
+                <svg class="text-primary" fill="none" height="32" viewBox="0 0 48 48" width="32" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill="currentColor" fill-rule="evenodd"/>
+                </svg>
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white">FitCat</h2>
+            </div>
+
+            <nav class="flex-1 space-y-1.5 p-4">
+                <a class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-500 hover:bg-primary/10 hover:text-primary dark:text-gray-400 dark:hover:bg-primary/20 dark:hover:text-primary" href="{% url 'home' %}">
+                    <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0,1.14,1.14,0,0,0,.11.11l80,75.48A16,16,0,0,1,224,115.55Z"/>
+                    </svg>
+                    <span class="font-medium">Home</span>
+                </a>
+
+                <a class="flex items-center gap-3 rounded-lg bg-primary/10 px-4 py-3 text-primary dark:bg-primary/20 font-semibold" href="{% url 'catalog' %}">
+                    <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/>
+                    </svg>
+                    <span class="font-medium">Catalog</span>
+                </a>
+
+                <a class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-500 hover:bg-primary/10 hover:text-primary dark:text-gray-400 dark:hover:bg-primary/20 dark:hover:text-primary" href="{% url 'profile' %}">
+                    <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/>
+                    </svg>
+                    <span class="font-medium">Profile</span>
+                </a>
+            </nav>
+        </aside>
+
+
+        <div class="flex-1 flex flex-col">
+            <header class="flex items-center justify-between border-b border-primary/20 px-6 py-4 bg-white dark:bg-background-dark/80 sticky top-0 z-10 backdrop-blur-sm">
+                <div class="flex items-center gap-4">
+                    <button class="lg:hidden text-gray-500 dark:text-gray-400">
+                        <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Z"/>
+                        </svg>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Catalog</h1>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="text-gray-500 dark:text-gray-400">
+                        <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M224,177.32V78.68a8,8,0,0,0-4.26-7l-96-48a8,8,0,0,0-7.48,0l-96,48a8,8,0,0,0-4.26,7v98.64a8,8,0,0,0,4.26,7l96,48a8,8,0,0,0,7.48,0l96-48a8,8,0,0,0,4.26-7Z"/>
+                        </svg>
+                    </button>
+                    <button class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/20 text-primary dark:bg-primary/30">
+                        <svg fill="currentColor" height="20" viewBox="0 0 256 256" width="20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M216,48H176V40a24,24,0,0,0-24-24H104a24,24,0,0,0-24,24v8H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/>
+                        </svg>
+                    </button>
+                    <button class="flex h-10 w-10 items-center justify-center rounded-full">
+                        <img alt="User avatar" class="h-9 w-9 rounded-full object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=387&q=80"/>
+                    </button>
+                </div>
+            </header>
+
+            <main class="flex-1 p-6 lg:p-8">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-8">Choose Your Adventure 🐾</h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Exercise Catalog Card -->
+                        <div class="group bg-white dark:bg-background-dark/50 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-primary/10 hover:border-primary/30">
+                            <div class="h-64 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                                     style="background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 right-6">
+                                    <h3 class="text-2xl font-bold text-white">Exercises</h3>
+                                    <p class="text-white/80 mt-1">Build your perfect workout</p>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-gray-600 dark:text-gray-300 mb-6">Discover hundreds of exercises with video demos, instructions and difficulty levels</p>
+                                <a href="#" class="block w-full bg-primary text-white text-center font-bold py-3 px-6 rounded-lg hover:opacity-90 transition-opacity">
+                                    Explore Exercises →
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Food Catalog Card -->
+                        <div class="group bg-white dark:bg-background-dark/50 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-primary/10 hover:border-primary/30">
+                            <div class="h-64 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                                     style="background-image: url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 right-6">
+                                    <h3 class="text-2xl font-bold text-white">Food & Meals</h3>
+                                    <p class="text-white/80 mt-1">Fuel your body the right way</p>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-gray-600 dark:text-gray-300 mb-6">Browse nutritious foods, meals, calories, macros and easy recipes</p>
+                                <a href="#" class="block w-full bg-primary text-white text-center font-bold py-3 px-6 rounded-lg hover:opacity-90 transition-opacity">
+                                    Browse Foods →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <footer class="lg:hidden sticky bottom-0 z-10 border-t border-primary/20 bg-background-light/80 backdrop-blur-sm dark:bg-background-dark/80">
+                <nav class="flex items-center justify-around py-3 px-6">
+                    <a class="flex flex-col items-center text-gray-500 dark:text-gray-400 hover:text-primary" href="{% url 'home' %}">
+                        <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24">
+                            <path d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0,1.14,1.14,0,0,0,.11.11l80,75.48A16,16,0,0,1,224,115.55Z"/>
+                        </svg>
+                        <span class="text-xs mt-1">Home</span>
+                    </a>
+                    <a class="flex flex-col items-center text-primary" href="{% url 'catalog' %}">
+                        <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24">
+                            <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/>
+                        </svg>
+                        <span class="text-xs mt-1 font-medium">Catalog</span>
+                    </a>
+                    <a class="flex flex-col items-center text-gray-500 dark:text-gray-400 hover:text-primary" href="{% url 'profile' %}">
+                        <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24">
+                            <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Z"/>
+                        </svg>
+                        <span class="text-xs mt-1">Profile</span>
+                    </a>
+                </nav>
+            </footer>
+        </div>
+    </div>
 </body>
 </html>
