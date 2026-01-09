@@ -2,159 +2,189 @@
 <html lang="en">
 <head>
     <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>FitCat - Tell Us About Yourself</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <title>FitCat - Home</title>
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
-    <script>
-        tailwind.config = {
-          darkMode: "class",
-          theme: {
-            extend: {
-              colors: {
-                "primary": "#63afe9",
-                "background-light": "#f6f7f8",
-                "background-dark": "#111a21",
-              },
-              fontFamily: {
-                "display": ["Plus Jakarta Sans"]
-              },
-              borderRadius: {
-                "DEFAULT": "0.5rem",
-                "lg": "1rem",
-                "xl": "1.5rem",
-                "full": "9999px"
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                colors: {
+                  "primary": "#63afe9",
+                  "background-light": "#f6f7f8",
+                  "background-dark": "#111a21",
+                },
+                fontFamily: {
+                  "display": ["Plus Jakarta Sans"]
+                },
+                borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
               },
             },
-          },
-        }
-      </script>
-    <style>
-        .form-radio:checked {
-          background-color: #63afe9;
-          border-color: #63afe9;
-        }
-        .form-radio:checked:after {
-          background-color: white;
-          transform: scale(0.5);
-        }
-      </style>
+          };
+        </script>
+    <style type="text/tailwindcss">
+          @layer base {
+            input[type="checkbox"] {
+              --tw-border-opacity: 1;
+              border-color: theme(colors.primary / var(--tw-border-opacity));
+            }
+            input[type="checkbox"]:checked {
+              background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+            }
+          }
+        </style>
 </head>
-<body class="font-display bg-background-light dark:bg-background-dark text-[#182733] dark:text-[#f6f7f8]">
-    <div class="flex flex-col min-h-screen">
-        <header class="border-b border-primary/20 dark:border-primary/30">
-            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-                <div class="flex items-center gap-3">
-                    <svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                        <g clip-path="url(#clip0_6_535)">
-                            <path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill="currentColor" fill-rule="evenodd"></path>
-                        </g>
-                        <defs>
-                            <clipPath id="clip0_6_535">
-                                <rect fill="white" height="48" width="48"></rect>
-                            </clipPath>
-                        </defs>
+<body class="font-display bg-background-light dark:bg-background-dark">
+    <div class="flex min-h-screen w-full">
+        <aside class="flex w-64 flex-col border-r border-primary/20 bg-white dark:bg-background-dark/50">
+            <div class="flex items-center gap-3 whitespace-nowrap px-6 py-4">
+                <svg class="text-primary" fill="none" height="32" viewBox="0 0 48 48" width="32" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_6_535)">
+                        <path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill="currentColor" fill-rule="evenodd"></path>
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_6_535">
+                            <rect fill="white" height="48" width="48"></rect>
+                        </clipPath>
+                    </defs>
+                </svg>
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white">FitCat</h2>
+            </div>
+            <nav class="flex-1 space-y-2 p-4">
+                <a class="flex items-center gap-3 rounded-lg bg-primary/10 px-4 py-3 text-primary dark:bg-primary/20" href="{% url 'home' %}">
+                    <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0,1.14,1.14,0,0,0,.11.11l80,75.48A16,16,0,0,1,224,115.55Z"></path>
                     </svg>
-                    <h1 class="text-xl font-bold">FitCat</h1>
-                </div>
+                    <span class="font-bold">Home</span>
+                </a>
+                <a class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-500 hover:bg-primary/10 hover:text-primary dark:text-gray-400 dark:hover:bg-primary/20 dark:hover:text-primary" href="{% url 'catalog' %}">
+                    <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path>
+                    </svg>
+                    <span class="text-xs font-medium">Catalog</span>
+                </a>
+                <a class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-500 hover:bg-primary/10 hover:text-primary dark:text-gray-400 dark:hover:bg-primary/20 dark:hover:text-primary" href="{% url 'profile' %}">
+                    <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"></path>
+                    </svg>
+                    <span class="text-xs font-medium">Profile</span>
+                </a>
             </nav>
-        </header>
-        <main class="flex-grow container mx-auto px-6 py-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                <div class="w-full max-w-lg mx-auto">
-                    <h2 class="text-4xl font-bold mb-8 text-center lg:text-left">Tell Us About Yourself</h2>
-                    <form class="space-y-6" method="post">
-                        {% csrf_token %}
-                        <!-- Добавлено: Поля для email и пароля -->
-                        <div>
-                            <label class="block text-sm font-medium mb-1" for="email">Email</label>
-                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="email" name="email" placeholder="e.g. example@email.com" type="email" required/>
+        </aside>
+        <div class="flex flex-1 flex-col">
+            <header class="flex items-center justify-between border-b border-primary/20 px-6 py-4">
+                <div class="flex items-center gap-4">
+                    <button class="text-gray-500 dark:text-gray-400">
+                        <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="text-gray-500 dark:text-gray-400">
+                        <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M224,177.32V78.68a8,8,0,0,0-4.26-7l-96-48a8,8,0,0,0-7.48,0l-96,48a8,8,0,0,0-4.26,7v98.64a8,8,0,0,0,4.26,7l96,48a8,8,0,0,0,7.48,0l96-48a8,8,0,0,0,4.26-7ZM40,83.64l88,44v94.72l-88-44ZM128,32l88,44-88,44-88-44ZM216,172.36l-88,44V121.64l88-44Z"></path>
+                        </svg>
+                    </button>
+                    <div class="relative">
+                        <button class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/20 text-primary dark:bg-primary/30">
+                            <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M216,48H176V40a24,24,0,0,0-24-24H104a24,24,0,0,0-24,24v8H40a8,8,0,0,0,0,16H84.05L78.3,75.75A24.06,24.06,0,0,0,101.94,104l5.75-5.75H128h20.3l5.75,5.75A24.06,24.06,0,0,0,177.7,75.75L171.95,64H216a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,68.69-16-16V64h0V92.69ZM148.69,104H107.31l-16,16H64a24.06,24.06,0,0,0-23.64,28.25L46.1,180a24.06,24.06,0,0,0,23.64,28.25l5.75-5.75H128h20.3l5.75,5.75A24.06,24.06,0,0,0,177.7,180l5.75-31.75A24.06,24.06,0,0,0,192,128a24,24,0,0,0-24-24Zm-44.69,64H128h24.3l-16,16H128h-24.3ZM192,148.69l-16,16V208a8,8,0,0,0-16,0V160H96v48a8,8,0,0,0-16,0V164.69l-16-16V128a8,8,0,0,1,8-8H184a8,8,0,0,1,8,8Z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <button class="flex h-10 w-10 items-center justify-center rounded-full">
+                        <img alt="User avatar" class="h-8 w-8 rounded-full object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80"/>
+                    </button>
+                </div>
+            </header>
+            <main class="flex flex-1 flex-col gap-6 p-6">
+                <div class="flex items-center justify-between">
+                    <h1 class="text-3xl font-bold text-gray-800 dark:text-white">Hi, {{ user.username }}!</h1>
+                </div>
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                    <div class="rounded-lg bg-white p-6 shadow-sm dark:bg-background-dark/50 lg:col-span-2">
+                        <div class="mb-6 flex items-center gap-4">
+                            <img alt="Cat avatar" class="h-16 w-16 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMmgEe0iIq2O1Ues4jQLnpvZydyIVBwUo1Ab5toFgZd-UCgEcNAETGYOe0ueKyU3gyBw_6WFY1ilWRATFEv-BCTHW8Qs3vF1BiTO6Gh2cAU6WMefTkRLKcpM3wLzq6iM9wGAqtomoumrXshc06N3m2TGZ0K8fBd-TADz0InKFf8KSSy8147sfmgY6LX7lusP2vsQCxmgvZIZBlc3wzGHNBVf_A-DNKdXsKACoeguukHdxEI28GmWbQQpQROpRs4pBrLdKGYgKKP0Yq"/>
+                            <div>
+                                <h2 class="text-xl font-bold text-gray-800 dark:text-white">{{ progress }}%</h2>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">{{ days_left }} days left until goal</p>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1" for="password1">Password</label>
-                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="password1" name="password1" placeholder="Enter password" type="password" required/>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1" for="password2">Confirm Password</label>
-                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="password2" name="password2" placeholder="Confirm password" type="password" required/>
-                        </div>
-                        <!-- Ошибки формы -->
-                        {% if form.errors %}
-                            <div class="text-red-600 dark:text-red-500 text-sm">
-                                {% for field in form %}
-                                    {% for error in field.errors %}
-                                        <p>{{ error }}</p>
+                        <div class="space-y-6">
+                            <div>
+                                <h2 class="mb-4 text-xl font-bold text-gray-800 dark:text-white">Today's Plan</h2>
+                                <div class="space-y-3">
+                                    {% for item in nutrition_plan %}
+                                    <label class="flex items-center gap-3">
+                                        <input class="h-5 w-5 rounded-full border-2 border-primary text-primary focus:ring-primary" type="checkbox"/>
+                                        <span class="text-sm text-gray-700 dark:text-gray-300">{{ item }}</span>
+                                    </label>
                                     {% endfor %}
-                                {% endfor %}
-                                {% for error in form.non_field_errors %}
-                                    <p>{{ error }}</p>
-                                {% endfor %}
-                            </div>
-                        {% endif %}
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm font-medium mb-1" for="height">Height (cm)</label>
-                                <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="height" name="height" placeholder="e.g. 175" type="number" required/>
+                                </div>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium mb-1" for="weight">Weight (kg)</label>
-                                <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="weight" name="weight" placeholder="e.g. 70" type="number" required/>
+                                <h2 class="mb-4 text-xl font-bold text-gray-800 dark:text-white">Exercises for Today</h2>
+                                <div class="space-y-3">
+                                    {% for item in training_plan %}
+                                    <label class="flex items-center gap-3">
+                                        <input class="h-5 w-5 rounded-full border-2 border-primary text-primary focus:ring-primary" type="checkbox"/>
+                                        <span class="text-sm text-gray-700 dark:text-gray-300">{{ item }}</span>
+                                    </label>
+                                    {% endfor %}
+                                </div>
                             </div>
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1" for="age">Age</label>
-                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="age" name="age" placeholder="e.g. 25" type="number" required/>
+                        <div class="mt-6 flex gap-4">
+                            <a class="rounded-lg bg-primary/20 px-6 py-3 text-sm font-bold text-primary hover:bg-primary/30 dark:bg-primary/30 dark:hover:bg-primary/40" href="#">Edit Plan</a>
+                            <a class="rounded-lg bg-primary px-6 py-3 text-sm font-bold text-white hover:opacity-90" href="#">Add Food</a>
                         </div>
-                        <div>
-                            <span class="block text-sm font-medium mb-2">Gender</span>
-                            <div class="flex items-center gap-4">
-                                <label class="flex items-center cursor-pointer p-3 rounded-lg border border-primary/30 has-[:checked]:bg-primary/20 has-[:checked]:border-primary transition-colors w-full" for="male">
-                                    <input class="form-radio h-5 w-5 text-primary focus:ring-primary mr-3 appearance-none rounded-full border-2 border-primary/50 checked:after:content-[''] checked:after:block checked:after:h-full checked:after:w-full checked:after:rounded-full" id="male" name="gender" type="radio" value="Мужской" checked/>
-                                    <span>Male</span>
-                                </label>
-                                <label class="flex items-center cursor-pointer p-3 rounded-lg border border-primary/30 has-[:checked]:bg-primary/20 has-[:checked]:border-primary transition-colors w-full" for="female">
-                                    <input class="form-radio h-5 w-5 text-primary focus:ring-primary mr-3 appearance-none rounded-full border-2 border-primary/50 checked:after:content-[''] checked:after:block checked:after:h-full checked:after:w-full checked:after:rounded-full" id="female" name="gender" type="radio" value="Женский"/>
-                                    <span>Female</span>
-                                </label>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="rounded-lg bg-primary/10 p-6 dark:bg-primary/20">
+                            <h2 class="mb-4 text-xl font-bold text-primary">Kitten's Tip</h2>
+                            <p class="mb-4 text-sm text-primary/80">Stay Pawsitive!</p>
+                            <p class="text-sm text-primary/80">Remember, every small step is a leap towards a healthier you. Keep your whiskers up and your paws moving!</p>
+                            <img alt="Cute kitten" class="mt-4 h-32 w-32 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMmgEe0iIq2O1Ues4jQLnpvZydyIVBwUo1Ab5toFgZd-UCgEcNAETGYOe0ueKyU3gyBw_6WFY1ilWRATFEv-BCTHW8Qs3vF1BiTO6Gh2cAU6WMefTkRLKcpM3wLzq6iM9wGAqtomoumrXshc06N3m2TGZ0K8fBd-TADz0InKFf8KSSy8147sfmgY6LX7lusP2vsQCxmgvZIZBlc3wzGHNBVf_A-DNKdXsKACoeguukHdxEI28GmWbQQpQROpRs4pBrLdKGYgKKP0Yq"/>
+                        </div>
+                        <div class="rounded-lg bg-white p-6 shadow-sm dark:bg-background-dark/50">
+                            <h2 class="mb-4 text-xl font-bold text-gray-800 dark:text-white">Motivation</h2>
+                            <p class="mb-4 text-sm text-gray-600 dark:text-gray-400">{{ quote }}</p>
+                            <div class="rounded-lg border border-primary/20 p-4 dark:border-primary/30">
+                                <p class="text-base font-medium text-gray-700 dark:text-gray-300">Streak</p>
+                                <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ streak }} days</p>
                             </div>
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1" for="goal">Goal</label>
-                            <select class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="goal" name="goal" required>
-                                <option value="Похудеть">Lose weight</option>
-                                <option value="Набрать мышцы">Gain muscle</option>
-                                <option value="Поддерживать форму">Maintain</option>
-                            </select>
-                        </div>
-                        <div class="pt-4 flex justify-between items-center">
-                            <button class="px-6 py-3 rounded-lg text-sm font-bold bg-primary/20 dark:bg-primary/30 text-primary hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors" type="button" onclick="window.history.back();">
-                                Back
-                            </button>
-                            <button class="px-6 py-3 rounded-lg text-sm font-bold bg-primary text-white hover:opacity-90 transition-opacity" type="submit">
-                                Save and Continue
-                            </button>
-                        </div>
-                    </form>
+                    </div>
                 </div>
-                <div class="hidden lg:flex flex-col items-center justify-center space-y-6">
-                    <div class="w-full max-w-sm h-auto aspect-square bg-center bg-no-repeat bg-cover rounded-xl" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCEUx760JF0chS_6scu7fa-XAbIVzkdw8-HJKkhcThALryVb9WnpggMCuLf-JFBDlwzON5VMq0TfxE8jZoX4JPqt1zjOqA4spHvxTJz-7Bifpy1XkGsGFf85Titr2FNssU5-kKarOr8K2CsTxYXzp2GRoCt9RcHL0noHV204I-bkiH5s7A1Rvc8opKK4B5ne3N-UojhKqk3Jl0SFmixoBD0v0gnnEB-Xg-m28H5UoLQx6IGeTlbOqqY0h9lv8Pxh9ywQIOe7vy37I7x");'></div>
-                    <p class="text-lg text-center font-medium">Kitten will help calculate your plan!</p>
-                </div>
-            </div>
-        </main>
-        <footer class="mt-auto py-4">
-            <div class="container mx-auto px-6 text-center text-sm text-primary/60">
-                © 2026 FitCat. All rights reserved.
-            </div>
-        </footer>
+            </main>
+            <footer class="sticky bottom-0 z-10 mt-auto border-t border-primary/20 bg-background-light/80 backdrop-blur-sm dark:bg-background-dark/80 lg:hidden">
+                <nav class="mx-auto flex max-w-md items-center justify-around px-4 py-2">
+                    <a class="flex flex-col items-center gap-1 rounded p-2 text-primary" href="{% url 'home' %}">
+                        <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0,1.14,1.14,0,0,0,.11.11l80,75.48A16,16,0,0,1,224,115.55Z"></path>
+                        </svg>
+                        <span class="text-xs font-bold">Home</span>
+                    </a>
+                    <a class="flex flex-col items-center gap-1 rounded p-2 text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="{% url 'catalog' %}">
+                        <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path>
+                        </svg>
+                        <span class="text-xs font-medium">Catalog</span>
+                    </a>
+                    <a class="flex flex-col items-center gap-1 rounded p-2 text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="{% url 'profile' %}">
+                        <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"></path>
+                        </svg>
+                        <span class="text-xs font-medium">Profile</span>
+                    </a>
+                </nav>
+            </footer>
+        </div>
     </div>
-
-    {% if messages %}
-    <script>
-        alert('{{ messages.0 }}');  // Простой alert для ошибок, или интегрируйте в UI
-    </script>
-    {% endif %}
 </body>
 </html>

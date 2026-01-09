@@ -59,7 +59,13 @@ def register(request):
 
 @login_required
 def home(request):
-    user_data = UserData.objects.get(user=request.user)
+    try:
+        user_data = UserData.objects.get(user=request.user)
+    except UserData.DoesNotExist:
+        messages.error(request, "Please complete your profile registration.")
+        return redirect('register')  # Или новый view 'onboarding', если вы разделите
+
+    # Остальной код (training_plan и т.д.)
     training_plan = generate_training_plan(user_data)
     nutrition_plan = generate_nutrition_plan(user_data)
     quote = random.choice(MOTIVATIONAL_QUOTES)
@@ -70,7 +76,6 @@ def home(request):
         'quote': quote,
         'streak': streak
     })
-
 @login_required
 def catalog(request):
     return render(request, 'fitcat/catalog.html')
