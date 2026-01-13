@@ -1,18 +1,145 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>{{ ex.name }} - FitCat</title>
+  <meta charset="utf-8">
+  <title>{{ ex.name }} - FitCat</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#63afe9",
+            "background-light": "#f6f7f8",
+            "background-dark": "#111a21",
+          },
+          fontFamily: {
+            "display": ["Plus Jakarta Sans"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 </head>
-<body>
-    <h1>{{ ex.name }}</h1>
-    <p>{{ ex.description }}</p>
-    <h2>Инструкции:</h2>
-    <ul>
-        {% for instr in ex.instructions %}
-            <li>{{ instr }}</li>
-        {% endfor %}
-    </ul>
-    <a href="{% url 'exercises' %}">Назад</a>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex flex-col w-64 bg-background-light dark:bg-background-dark border-r border-gray-200 dark:border-gray-800 p-6 fixed h-full">
+      <div class="flex items-center space-x-2 mb-10">
+        <svg class="text-primary" fill="none" height="32" viewBox="0 0 48 48" width="32" xmlns="http://www.w3.org/2000/svg">
+          <path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill="currentColor" fill-rule="evenodd"/>
+        </svg>
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">FitCat</h1>
+      </div>
+      <nav class="flex flex-col space-y-3">
+        <a class="flex items-center space-x-4 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="{% url 'home' %}">
+          <span class="material-symbols-outlined">home</span>
+          <span class="font-medium">Home</span>
+        </a>
+        <a class="flex items-center space-x-4 px-4 py-3 rounded-lg bg-primary/20 text-primary dark:bg-primary/30 font-medium" href="{% url 'catalog' %}">
+          <span class="material-symbols-outlined">fitness_center</span>
+          <span class="font-bold">Catalog</span>
+        </a>
+        <a class="flex items-center space-x-4 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="{% url 'profile' %}">
+          <span class="material-symbols-outlined">person</span>
+          <span class="font-medium">Profile</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex flex-col flex-1 lg:ml-64">
+      <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="max-w-3xl mx-auto">
+
+
+          <!-- Image + Badge -->
+          <div class="relative rounded-xl overflow-hidden mb-6">
+            <img src="{{ ex.image_url }}" alt="{{ ex.name }}" class="w-full h-64 sm:h-80 object-cover">
+            <div class="absolute top-4 right-4 bg-primary/80 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+              {{ ex.level }}
+            </div>
+          </div>
+
+          <!-- Title & Meta -->
+          <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">{{ ex.name }}</h1>
+          <div class="flex flex-wrap gap-4 mb-6 text-sm text-gray-600 dark:text-gray-400">
+            <span class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-xs">local_fire_department</span>
+              {{ ex.calories }} kcal
+            </span>
+            <span class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-xs">fitness_center</span>
+              {{ ex.type }}
+            </span>
+          </div>
+
+          <!-- Description -->
+          <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+            {{ ex.description }}
+          </p>
+
+          <!-- Instructions -->
+          <div class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined">list</span>
+              Инструкции
+            </h2>
+            <ol class="space-y-3">
+              {% for instr in ex.instructions %}
+                <li class="flex items-start gap-3">
+                  <span class="flex-shrink-0 mt-0.5 w-6 h-6 rounded-full bg-primary/20 text-primary flex items-center justify-center text-xs font-bold">
+                    {{ forloop.counter }}
+                  </span>
+                  <span class="text-gray-700 dark:text-gray-300">{{ instr }}</span>
+                </li>
+              {% endfor %}
+            </ol>
+          </div>
+
+          <!-- Action Button -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button class="flex-1 bg-primary text-white font-bold py-3 px-6 rounded-lg hover:bg-opacity-90 transition">
+              Добавить в план
+            </button>
+            <a href="{% url 'exercises' %}" class="flex-1 text-center py-3 px-6 border border-gray-300 dark:border-gray-600 rounded-lg font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+              Вернуться к упражнениям
+            </a>
+          </div>
+        </div>
+      </main>
+
+      <!-- Mobile Footer Nav (optional) -->
+      <footer class="bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 mt-auto lg:hidden">
+        <div class="fixed bottom-0 left-0 right-0 bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800">
+          <nav class="flex justify-around items-center h-16">
+            <a class="flex flex-col items-center justify-center text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="{% url 'home' %}">
+              <span class="material-symbols-outlined">home</span>
+              <span class="text-xs">Home</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-primary dark:text-primary" href="{% url 'catalog' %}">
+              <span class="material-symbols-outlined">fitness_center</span>
+              <span class="text-xs font-bold">Catalog</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="{% url 'profile' %}">
+              <span class="material-symbols-outlined">person</span>
+              <span class="text-xs">Profile</span>
+            </a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  </div>
 </body>
 </html>
