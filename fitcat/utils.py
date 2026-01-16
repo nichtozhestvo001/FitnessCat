@@ -29,38 +29,52 @@ def update_streak(user_data, current_date):
 
 def sync_catalog_from_data():
     """
-    ВАЖНО: не только 'если пусто', а реально синхронизирует:
+    Синхронизация с data.py:
     - добавляет новые позиции по имени
-    - обновляет calories/image_url (по желанию — тут обновляем)
+    - обновляет поля (calories/image_url/...)
+    - удаляет из БД то, чего больше нет в data.py (по имени)
     """
+    # --- FOODS ---
+    data_food_names = set()
     for item in FOODS:
         name = (item.get("name") or "").strip()
         if not name:
             continue
+
+        data_food_names.add(name)
         Food.objects.update_or_create(
             name=name,
             defaults={
                 "calories": int(item.get("calories") or 0),
-                "image_url": item.get("image_url") or "",
+                "image_url": (item.get("image_url") or "").strip(),
             },
         )
 
+    # Удаляем продукты, которых больше нет в data.py
+    Food.objects.exclude(name__in=data_food_names).delete()
+
+    # --- EXERCISES ---
+    data_ex_names = set()
     for item in EXERCISES:
         name = (item.get("name") or "").strip()
         if not name:
             continue
+
+        data_ex_names.add(name)
         Exercise.objects.update_or_create(
             name=name,
             defaults={
-                "image_url": item.get("image_url") or "",
+                "image_url": (item.get("image_url") or "").strip(),
                 "description": item.get("description") or "",
                 "instructions": item.get("instructions") or [],
-                "level": item.get("level") or "",
+                "level": (item.get("level") or "").strip(),
                 "calories": int(item.get("calories") or 0),
-                "type": item.get("type") or "",
+                "type": (item.get("type") or "").strip(),
             },
         )
 
+    # Удаляем упражнения, которых больше нет в data.py
+    Exercise.objects.exclude(name__in=data_ex_names).delete()
 
 def _rng_for_user_date(user_id: int, day: datetime.date) -> random.Random:
     # Дет-ерминированная "случайность": у одного юзера на одну дату будет один и тот же план,
