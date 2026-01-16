@@ -1,70 +1,126 @@
 FOODS = [
-    {"name": "Яблоко", "calories": 52,"image_url":"https://img.freepik.com/free-psd/close-up-delicious-ripe-apple_23-2151441906.jpg?semt=ais_hybrid&w=740&q=80"},
-    {"name": "Курица", "calories": 250,"image_url":"https://main-cdn.sbermegamarket.ru/big1/hlr-system/-15/899/574/371/018/181/4/100029460926b0.jpg"},
-    {"name": "Салат", "calories": 200,"image_url":"https://img.freepik.com/premium-vector/traditional-greek-salad-plate-with-cucumbers_1316704-48201.jpg?semt=ais_hybrid"},
+    {"name": "Яблоко", "calories": 52, "image_url": "https://via.placeholder.com/640x420?text=%D0%AF%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE"},
+    {"name": "Банан", "calories": 89, "image_url": "https://via.placeholder.com/640x420?text=%D0%91%D0%B0%D0%BD%D0%B0%D0%BD"},
+    {"name": "Овсянка", "calories": 150, "image_url": "https://via.placeholder.com/640x420?text=%D0%9E%D0%B2%D1%81%D1%8F%D0%BD%D0%BA%D0%B0"},
+    {"name": "Греческий йогурт", "calories": 120, "image_url": "https://via.placeholder.com/640x420?text=%D0%93%D1%80%D0%B5%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9+%D0%B9%D0%BE%D0%B3%D1%83%D1%80%D1%82"},
+    {"name": "Яйца (2 шт.)", "calories": 140, "image_url": "https://via.placeholder.com/640x420?text=%D0%AF%D0%B9%D1%86%D0%B0"},
+    {"name": "Куриная грудка", "calories": 165, "image_url": "https://via.placeholder.com/640x420?text=%D0%9A%D1%83%D1%80%D0%B8%D1%86%D0%B0"},
+    {"name": "Тунец (консервы)", "calories": 132, "image_url": "https://via.placeholder.com/640x420?text=%D0%A2%D1%83%D0%BD%D0%B5%D1%86"},
+    {"name": "Лосось", "calories": 208, "image_url": "https://via.placeholder.com/640x420?text=%D0%9B%D0%BE%D1%81%D0%BE%D1%81%D1%8C"},
+    {"name": "Рис (варёный)", "calories": 130, "image_url": "https://via.placeholder.com/640x420?text=%D0%A0%D0%B8%D1%81"},
+    {"name": "Гречка (варёная)", "calories": 110, "image_url": "https://via.placeholder.com/640x420?text=%D0%93%D1%80%D0%B5%D1%87%D0%BA%D0%B0"},
+    {"name": "Паста (варёная)", "calories": 157, "image_url": "https://via.placeholder.com/640x420?text=%D0%9F%D0%B0%D1%81%D1%82%D0%B0"},
+    {"name": "Авокадо", "calories": 160, "image_url": "https://via.placeholder.com/640x420?text=%D0%90%D0%B2%D0%BE%D0%BA%D0%B0%D0%B4%D0%BE"},
+    {"name": "Орехи (30 г)", "calories": 180, "image_url": "https://via.placeholder.com/640x420?text=%D0%9E%D1%80%D0%B5%D1%85%D0%B8"},
+    {"name": "Салат овощной", "calories": 120, "image_url": "https://via.placeholder.com/640x420?text=%D0%A1%D0%B0%D0%BB%D0%B0%D1%82"},
+    {"name": "Творог", "calories": 150, "image_url": "https://via.placeholder.com/640x420?text=%D0%A2%D0%B2%D0%BE%D1%80%D0%BE%D0%B3"},
+    {"name": "Протеиновый батончик", "calories": 220, "image_url": "https://via.placeholder.com/640x420?text=%D0%9F%D1%80%D0%BE%D1%82%D0%B5%D0%B8%D0%BD"},
+    {"name": "Овощи на пару", "calories": 80, "image_url": "https://via.placeholder.com/640x420?text=%D0%9E%D0%B2%D0%BE%D1%89%D0%B8"},
+    {"name": "Суп (лёгкий)", "calories": 140, "image_url": "https://via.placeholder.com/640x420?text=%D0%A1%D1%83%D0%BF"},
 ]
 
 MOTIVATIONAL_QUOTES = [
     "Ты справишься!",
-    "Каждый день - шаг к цели.",
+    "Каждый день — шаг к цели.",
     "Не сдавайся, котик верит в тебя!",
+    "Стабильность важнее идеальности.",
+    "Сделай сегодня хоть чуть-чуть.",
 ]
+
 EXERCISES = [
+    # Strength
     {
         "name": "Отжимания",
-        "image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuCs0RlEhWOw8PDb-C0ISSBWlYLpSTRTZxWTW0LIJ-ihLj-P6tpfMbWY9ydhzDS1t852dsFfLH60uc8gmO2uJ4q1VizELVYsv16-F_He6nPdHn1j_J_DkBcAgoASC1uJGi64RUAJXFSEDb99XHxHiQrqLpCJM0QxNm9L42uyg78DhubfLeEx9h5NhFunzqYdeZYtR2h7_ZI_7nxjDo9NitUfEyNv_nJRn1hONYGNAaU9MNLnzs2P5l3qqClEuXvz3PtpH8pHF0TddvY0",
+        "image_url": "https://via.placeholder.com/800x500?text=%D0%9E%D1%82%D0%B6%D0%B8%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F",
         "description": "Упражнение для укрепления верхней части тела.",
-        "instructions": [
-            "Лягте на пол лицом вниз.",
-            "Поставьте руки на ширине плеч.",
-            "Отожмитесь, выпрямляя руки.",
-            "Вернитесь в исходное положение."
-        ],
+        "instructions": ["Лягте лицом вниз.", "Руки на ширине плеч.", "Отожмитесь, выпрямляя руки.", "Вернитесь вниз."],
         "level": "BEGINNER",
         "calories": 150,
         "type": "Strength"
     },
     {
         "name": "Приседания",
-        "image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuDVEzbRcyGnPuCyhhlzVK5gdjQqNxGHf04GpP1_aBJ0jhYeBW3nFJBAte6bUk17BR_FPr5Gm62PaADWPt1C5AEX19c7HFLeGvZYi70LUZ-_LxSMHhEZGb336avqSsR4nv2oP3O-_5C4ZOJ9yqb2i1LEtlg24-dozE4xZBmD-hE-nfSyTYkQhBIk76SNUwRRhedtLK4nlMivCq7Azm5X6B-xKyl0l4Im3DgOjzVR5DjyfB1Htvdcl_WhUb7QrsgchQHn3xSfIhYFWt-K",
-        "description": "Упражнение для ног и ягодиц.",
-        "instructions": [
-            "Станьте прямо, ноги на ширине плеч.",
-            "Опуститесь, сгибая колени.",
-            "Вернитесь в исходное положение."
-        ],
+        "image_url": "https://via.placeholder.com/800x500?text=%D0%9F%D1%80%D0%B8%D1%81%D0%B5%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F",
+        "description": "Ноги и ягодицы.",
+        "instructions": ["Ноги на ширине плеч.", "Сядьте назад, колени вперёд не заваливайте.", "Поднимитесь."],
         "level": "BEGINNER",
         "calories": 180,
         "type": "Strength"
     },
     {
+        "name": "Выпады",
+        "image_url": "https://via.placeholder.com/800x500?text=%D0%92%D1%8B%D0%BF%D0%B0%D0%B4%D1%8B",
+        "description": "Ноги и баланс.",
+        "instructions": ["Шаг вперёд.", "Опуститесь до прямого угла.", "Поднимитесь.", "Смените ногу."],
+        "level": "BEGINNER",
+        "calories": 160,
+        "type": "Strength"
+    },
+    {
+        "name": "Тяга в наклоне (резинка/гантели)",
+        "image_url": "https://via.placeholder.com/800x500?text=%D0%A2%D1%8F%D0%B3%D0%B0",
+        "description": "Спина и руки.",
+        "instructions": ["Наклонитесь с ровной спиной.", "Потяните к поясу.", "Опустите контролируемо."],
+        "level": "INTERMEDIATE",
+        "calories": 170,
+        "type": "Strength"
+    },
+
+    # Core
+    {
         "name": "Планка",
-        "image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuDVXwcmQK5oaOeuzdwdfnVgcZweph4TzQcsjn3L16X-azljVQKH5u25kRsrmQ4JWkTuuW29xZsZr8dnbQ3MIxFD4zFD38DT-mkhRy-YQrI3nsPgKIYYmjDm2SZEIgps2SUBPXnVw5yVYArHt0l4Vhw18X0duLpb5zHkPYScQ-fiKgBdE1GYRI9uTOsfhl-_ZNcMlZAzytIVoA7pjX-sDx-IUrEKxMQF4qO-_Vi79l1h5NKLTYZTcaKM04rB6MrR_noyA5Oo-otr9DWV",
-        "description": "Изометрическое упражнение для укрепления кора (мышц живота и спины).",
-        "instructions": [
-            "Лягте на пол лицом вниз.",
-            "Опритесь на предплечья и носки.",
-            "Держите тело в прямой линии от головы до пяток.",
-            "Удерживайте позу 20–60 секунд."
-        ],
+        "image_url": "https://via.placeholder.com/800x500?text=%D0%9F%D0%BB%D0%B0%D0%BD%D0%BA%D0%B0",
+        "description": "Крепкий корпус (пресс/спина).",
+        "instructions": ["Локти под плечами.", "Тело прямое.", "Дышите.", "20–60 секунд."],
         "level": "BEGINNER",
         "calories": 100,
         "type": "Core"
     },
     {
+        "name": "Скручивания",
+        "image_url": "https://via.placeholder.com/800x500?text=%D0%A1%D0%BA%D1%80%D1%83%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F",
+        "description": "Пресс.",
+        "instructions": ["Лягте на спину.", "Подкрутите плечи вверх.", "Не тяните шею."],
+        "level": "BEGINNER",
+        "calories": 120,
+        "type": "Core"
+    },
+    {
+        "name": "Боковая планка",
+        "image_url": "https://via.placeholder.com/800x500?text=%D0%91%D0%BE%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%B0%D0%BD%D0%BA%D0%B0",
+        "description": "Косые мышцы и стабилизация.",
+        "instructions": ["Локоть под плечом.", "Таз вверх.", "Держите линию тела."],
+        "level": "INTERMEDIATE",
+        "calories": 110,
+        "type": "Core"
+    },
+
+    # Cardio
+    {
         "name": "Бёрпи",
-"image_url":"https://lh3.googleusercontent.com/aida-public/AB6AXuA2MoeUiGZqmdD-FH26gL6G-oeSXF05PoP_G-uNwVftbuwMBC0t5rhkv-0ejnv35uH7vfly6Zkhp-Ll5Ch1sSXOxB5Lce7-owJsHMp7rB5GwdupAR3e4P1gknTrZT0eMpedXGkqkKneMCm-1VbPZ7MDl2G2UZGLnZOvLvXu1MgYZgIeQ66hOOmFmldA8uqHIZaBQDKlz6rHqJmCgVfN-LfKlQMj3F8GymnQnwVqKwfI1XipMiN9jEMLHFJNoWpapciSMYpx1Ldr-JWU"
-        ,"description": "Интенсивное кардио-упражнение, задействующее всё тело.",
-        "instructions": [
-            "Встаньте прямо.",
-            "Опуститесь в положение приседа, поставив руки на пол.",
-            "Запрыгните ногами назад в упор лёжа.",
-            "Сделайте отжимание.",
-            "Запрыгните ногами обратно и подпрыгните вверх с хлопком."
-        ],
+        "image_url": "https://via.placeholder.com/800x500?text=%D0%91%D1%91%D1%80%D0%BF%D0%B8",
+        "description": "Интенсивное кардио на всё тело.",
+        "instructions": ["Присед.", "Упор лёжа.", "Отжимание (опц.).", "Прыжок вверх."],
         "level": "ADVANCED",
         "calories": 300,
         "type": "Cardio"
     },
-
+    {
+        "name": "Скакалка (1–3 мин)",
+        "image_url": "https://via.placeholder.com/800x500?text=%D0%A1%D0%BA%D0%B0%D0%BA%D0%B0%D0%BB%D0%BA%D0%B0",
+        "description": "Кардио и координация.",
+        "instructions": ["Прыжки в комфортном темпе.", "Держите корпус.", "Мягко приземляйтесь."],
+        "level": "BEGINNER",
+        "calories": 220,
+        "type": "Cardio"
+    },
+    {
+        "name": "Бег на месте (2–5 мин)",
+        "image_url": "https://via.placeholder.com/800x500?text=%D0%91%D0%B5%D0%B3+%D0%BD%D0%B0+%D0%BC%D0%B5%D1%81%D1%82%D0%B5",
+        "description": "Лёгкое кардио.",
+        "instructions": ["Бегите на месте.", "Поднимайте колени умеренно.", "Дышите ровно."],
+        "level": "BEGINNER",
+        "calories": 200,
+        "type": "Cardio"
+    },
 ]
