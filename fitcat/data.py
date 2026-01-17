@@ -1,22 +1,22 @@
 FOODS = [
-    {"name": "Яблоко", "calories": 52, "image_url": "https://i.imgur.com/0vl8lyS.png"},
-    {"name": "Банан", "calories": 89, "image_url": "https://i.imgur.com/DEdYFCI.png"},
-    {"name": "Овсянка", "calories": 150, "image_url": "https://i.imgur.com/IyY0n4F.png"},
-    {"name": "Греческий йогурт", "calories": 120, "image_url": "https://i.imgur.com/1c1ZvN5.png"},
-    {"name": "Яйца (2 шт.)", "calories": 140, "image_url": "https://i.imgur.com/i3j3N1A.png"},
-    {"name": "Куриная грудка", "calories": 165, "image_url": "https://i.imgur.com/eC86ktF.png"},
-    {"name": "Тунец (консервы)", "calories": 132, "image_url": "https://i.imgur.com/CCUiDlw.png"},
-    {"name": "Лосось", "calories": 208, "image_url": "https://i.imgur.com/jxy8zHj.png"},
-    {"name": "Рис (варёный)", "calories": 130, "image_url": "https://i.imgur.com/j25JO7n.png"},
-    {"name": "Гречка (варёная)", "calories": 110, "image_url": "https://i.imgur.com/W0rydOl.png"},
-    {"name": "Паста (варёная)", "calories": 157, "image_url": "https://i.imgur.com/tqIoMqx.png"},
-    {"name": "Авокадо", "calories": 160, "image_url": "https://i.imgur.com/16uvZPP.png"},
-    {"name": "Орехи (30 г)", "calories": 180, "image_url": "https://i.imgur.com/ZEZAs1S.png"},
-    {"name": "Салат овощной", "calories": 120, "image_url": "https://i.imgur.com/2Ix6RjW.png"},
-    {"name": "Творог", "calories": 150, "image_url": "https://i.imgur.com/8kNybiU.png"},
-    {"name": "Протеиновый батончик", "calories": 220, "image_url": "https://i.imgur.com/0PlhF0a.png"},
-    {"name": "Овощи на пару", "calories": 80, "image_url": "https://i.imgur.com/BYSjcwy.png"},
-    {"name": "Суп (лёгкий)", "calories": 140, "image_url": "https://i.imgur.com/P3R9dBs.png"},
+    {"name": "Яблоко", "calories": 52, "image_url": "/media/foods/apple.png"},
+    {"name": "Банан", "calories": 89, "image_url": "/media/foods/banana.png"},
+    {"name": "Овсянка", "calories": 150, "image_url": "/media/foods/oatmeal.png"},
+    {"name": "Греческий йогурт", "calories": 120, "image_url": "/media/foods/greek_yogurt.png"},
+    {"name": "Яйца (2 шт.)", "calories": 140, "image_url": "/media/foods/eggs_2.png"},
+    {"name": "Куриная грудка", "calories": 165, "image_url": "/media/foods/chicken_breast.png"},
+    {"name": "Тунец (консервы)", "calories": 132, "image_url": "/media/foods/tuna_canned.png"},
+    {"name": "Лосось", "calories": 208, "image_url": "/media/foods/salmon.png"},
+    {"name": "Рис (варёный)", "calories": 130, "image_url": "/media/foods/rice_cooked.png"},
+    {"name": "Гречка (варёная)", "calories": 110, "image_url": "/media/foods/buckwheat_cooked.png"},
+    {"name": "Паста (варёная)", "calories": 157, "image_url": "/media/foods/pasta_cooked.png"},
+    {"name": "Авокадо", "calories": 160, "image_url": "/media/foods/avocado.png"},
+    {"name": "Орехи (30 г)", "calories": 180, "image_url": "/media/foods/nuts_30g.png"},
+    {"name": "Салат овощной", "calories": 120, "image_url": "/media/foods/veggie_salad.png"},
+    {"name": "Творог", "calories": 150, "image_url": "/media/foods/cottage_cheese.png"},
+    {"name": "Протеиновый батончик", "calories": 220, "image_url": "/media/foods/protein_bar.png"},
+    {"name": "Овощи на пару", "calories": 80, "image_url": "/media/foods/steamed_veggies.png"},
+    {"name": "Суп (лёгкий)", "calories": 140, "image_url": "/media/foods/light_soup.png"},
 ]
 
 MOTIVATIONAL_QUOTES = [
@@ -31,7 +31,7 @@ EXERCISES = [
     # Strength
     {
         "name": "Отжимания",
-        "image_url": "https://i.imgur.com/jjuchZg.png",
+        "image_url": "/media/exercises/pushups.png",
         "description": "Упражнение для укрепления верхней части тела.",
         "instructions": [
             "Примите упор лёжа: ладони чуть шире плеч, пальцы направлены вперёд, корпус — прямая линия.",
@@ -43,11 +43,11 @@ EXERCISES = [
         ],
         "level": "BEGINNER",
         "calories": 150,
-        "type": "Strength"
+        "type": "Strength",
     },
     {
         "name": "Приседания",
-        "image_url": "https://i.imgur.com/J9ijW46.png",
+        "image_url": "/media/exercises/squats.png",
         "description": "Ноги и ягодицы.",
         "instructions": [
             "Поставьте стопы на ширине плеч, носки слегка разверните наружу; вес распределите по всей стопе.",
@@ -60,11 +60,11 @@ EXERCISES = [
         ],
         "level": "BEGINNER",
         "calories": 180,
-        "type": "Strength"
+        "type": "Strength",
     },
     {
         "name": "Выпады",
-        "image_url": "https://i.imgur.com/voixDss.png",
+        "image_url": "/media/exercises/lunges.png",
         "description": "Ноги и баланс.",
         "instructions": [
             "Встаньте ровно, опустите плечи, держите взгляд вперёд и сохраняйте нейтральную спину.",
@@ -77,11 +77,11 @@ EXERCISES = [
         ],
         "level": "BEGINNER",
         "calories": 160,
-        "type": "Strength"
+        "type": "Strength",
     },
     {
         "name": "Тяга в наклоне (гантели)",
-        "image_url": "https://i.imgur.com/CVvkXjh.png",
+        "image_url": "/media/exercises/row_bent_over.png",
         "description": "Спина и руки.",
         "instructions": [
             "Встаньте прямо, возьмите гантели и выполните наклон в тазобедренных суставах (спина ровная).",
@@ -94,13 +94,13 @@ EXERCISES = [
         ],
         "level": "INTERMEDIATE",
         "calories": 170,
-        "type": "Strength"
+        "type": "Strength",
     },
 
     # Core
     {
         "name": "Планка",
-        "image_url": "https://i.imgur.com/93rxqcj.png",
+        "image_url": "/media/exercises/plank.png",
         "description": "Укрепление мышц корпуса.",
         "instructions": [
             "Расположите локти под плечами, предплечья параллельны, кисти расслаблены.",
@@ -113,11 +113,11 @@ EXERCISES = [
         ],
         "level": "BEGINNER",
         "calories": 100,
-        "type": "Core"
+        "type": "Core",
     },
     {
         "name": "Скручивания",
-        "image_url": "https://i.imgur.com/BhAowyo.png",
+        "image_url": "/media/exercises/crunches.png",
         "description": "Упражнение на мышцы пресса.",
         "instructions": [
             "Лягте на спину, согните колени, стопы поставьте на пол.",
@@ -130,11 +130,11 @@ EXERCISES = [
         ],
         "level": "BEGINNER",
         "calories": 120,
-        "type": "Core"
+        "type": "Core",
     },
     {
         "name": "Боковая планка",
-        "image_url": "https://i.imgur.com/kOT7dAn.png",
+        "image_url": "/media/exercises/side_plank.png",
         "description": "Косые мышцы и стабилизация.",
         "instructions": [
             "Лягте на бок и установите локоть строго под плечом.",
@@ -146,13 +146,13 @@ EXERCISES = [
         ],
         "level": "INTERMEDIATE",
         "calories": 110,
-        "type": "Core"
+        "type": "Core",
     },
 
     # Cardio
     {
         "name": "Бёрпи",
-        "image_url": "https://i.imgur.com/K2nv78u.png",
+        "image_url": "/media/exercises/burpee.png",
         "description": "Интенсивное кардио на всё тело.",
         "instructions": [
             "Встаньте прямо и стабилизируйте корпус.",
@@ -165,11 +165,11 @@ EXERCISES = [
         ],
         "level": "ADVANCED",
         "calories": 300,
-        "type": "Cardio"
+        "type": "Cardio",
     },
     {
         "name": "Скакалка",
-        "image_url": "https://i.imgur.com/e7ydXfx.png",
+        "image_url": "/media/exercises/jump_rope.png",
         "description": "Кардио и координация.",
         "instructions": [
             "Держите локти близко к корпусу; вращайте скакалку преимущественно кистями.",
@@ -180,11 +180,11 @@ EXERCISES = [
         ],
         "level": "BEGINNER",
         "calories": 220,
-        "type": "Cardio"
+        "type": "Cardio",
     },
     {
         "name": "Бег на месте",
-        "image_url": "https://i.imgur.com/NfS0Ayv.png",
+        "image_url": "/media/exercises/running_in_place.png",
         "description": "Лёгкое кардио.",
         "instructions": [
             "Встаньте ровно, напрягите пресс и расслабьте плечи.",
@@ -195,13 +195,13 @@ EXERCISES = [
         ],
         "level": "BEGINNER",
         "calories": 200,
-        "type": "Cardio"
+        "type": "Cardio",
     },
 
-
+    # Extra
     {
         "name": "Ягодичный мостик",
-        "image_url": "https://i.imgur.com/eo1ikZh.png",
+        "image_url": "/media/exercises/glute_bridge.png",
         "description": "Ягодицы и задняя поверхность бедра.",
         "instructions": [
             "Лягте на спину, согните колени, стопы поставьте на ширине таза.",
@@ -213,11 +213,11 @@ EXERCISES = [
         ],
         "level": "BEGINNER",
         "calories": 140,
-        "type": "Strength"
+        "type": "Strength",
     },
     {
         "name": "Отжимания узким хватом",
-        "image_url": "https://i.imgur.com/v62leaQ.png",
+        "image_url": "/media/exercises/narrow_pushups.png",
         "description": "Акцент на трицепс и грудь.",
         "instructions": [
             "Примите упор лёжа и поставьте ладони уже ширины плеч.",
@@ -228,11 +228,11 @@ EXERCISES = [
         ],
         "level": "INTERMEDIATE",
         "calories": 190,
-        "type": "Strength"
+        "type": "Strength",
     },
     {
         "name": "Обратные отжимания от скамьи",
-        "image_url": "https://i.imgur.com/qnmNHd5.png",
+        "image_url": "/media/exercises/bench_dips.png",
         "description": "Трицепс и плечи (нужна опора).",
         "instructions": [
             "Сядьте на край опоры и поставьте ладони рядом с тазом.",
@@ -243,11 +243,11 @@ EXERCISES = [
         ],
         "level": "BEGINNER",
         "calories": 170,
-        "type": "Strength"
+        "type": "Strength",
     },
     {
         "name": "Супермен",
-        "image_url": "https://i.imgur.com/hRK2hFd.png",
+        "image_url": "/media/exercises/superman.png",
         "description": "Поясница и стабилизация корпуса.",
         "instructions": [
             "Лягте на живот, вытяните руки вперёд.",
@@ -258,11 +258,11 @@ EXERCISES = [
         ],
         "level": "BEGINNER",
         "calories": 120,
-        "type": "Core"
+        "type": "Core",
     },
     {
         "name": "Велосипед (пресс)",
-        "image_url": "https://i.imgur.com/7tsdFUl.png",
+        "image_url": "/media/exercises/bicycle_crunch.png",
         "description": "Косые мышцы и пресс.",
         "instructions": [
             "Лягте на спину и прижмите поясницу к полу.",
@@ -273,11 +273,11 @@ EXERCISES = [
         ],
         "level": "BEGINNER",
         "calories": 150,
-        "type": "Core"
+        "type": "Core",
     },
     {
         "name": "Русские скручивания",
-        "image_url": "https://i.imgur.com/7Bep4HM.png",
+        "image_url": "/media/exercises/russian_twists.png",
         "description": "Косые мышцы и контроль корпуса.",
         "instructions": [
             "Сядьте, слегка отклоните корпус назад и удерживайте спину ровной.",
@@ -288,12 +288,11 @@ EXERCISES = [
         ],
         "level": "INTERMEDIATE",
         "calories": 160,
-        "type": "Core"
+        "type": "Core",
     },
-
     {
         "name": "Альпинист (Mountain climbers)",
-        "image_url": "https://i.imgur.com/4jxCPLE.png",
+        "image_url": "/media/exercises/mountain_climbers.png",
         "description": "Кардио + пресс, высокий пульс.",
         "instructions": [
             "Примите упор лёжа: ладони под плечами, корпус стабилен.",
@@ -303,12 +302,11 @@ EXERCISES = [
         ],
         "level": "INTERMEDIATE",
         "calories": 260,
-        "type": "Cardio"
+        "type": "Cardio",
     },
-
     {
         "name": "Подъёмы на носки (икры)",
-        "image_url": "https://i.imgur.com/xyVVew5.png",
+        "image_url": "/media/exercises/calf_raises.png",
         "description": "Укрепление икроножных мышц и стабилизация голеностопа.",
         "instructions": [
             "Встаньте ровно, поставьте стопы на ширине таза, при необходимости держитесь за устойчивую опору.",
@@ -321,8 +319,6 @@ EXERCISES = [
         ],
         "level": "BEGINNER",
         "calories": 120,
-        "type": "Strength"
+        "type": "Strength",
     },
-
 ]
-
