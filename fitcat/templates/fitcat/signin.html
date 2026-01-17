@@ -67,18 +67,18 @@
             <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 <div class="w-full max-w-md mx-auto lg:mx-0">
                     <div class="text-center lg:text-left">
-                        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">Sign In to Your Account</h2>
+                        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">Войдите в свою учетную запись</h2>
                     </div>
                     <form action="" class="mt-8 space-y-6" method="POST">  <!-- action="" для текущей страницы -->
                         {% csrf_token %}  <!-- Добавлено: CSRF токен -->
                         <div class="rounded-lg shadow-sm -space-y-px">
                             <div>
                                 <label class="sr-only" for="email-address">Email address</label>
-                                <input autocomplete="email" class="form-input appearance-none rounded-none relative block w-full px-3 py-4 border border-gray-300 dark:border-gray-600 placeholder-gray-500 dark:placeholder-gray-400 rounded-t-lg focus:outline-none focus:ring-primary focus:border-primary focus:z-10 text-base" id="email-address" name="email" placeholder="Email address" required="" type="email"/>
+                                <input autocomplete="email" class="form-input appearance-none rounded-none relative block w-full px-3 py-4 border border-gray-300 dark:border-gray-600 placeholder-gray-500 dark:placeholder-gray-400 rounded-t-lg focus:outline-none focus:ring-primary focus:border-primary focus:z-10 text-base" id="email-address" name="email" placeholder="Почта" required="" type="email"/>
                             </div>
                             <div>
                                 <label class="sr-only" for="password">Password</label>
-                                <input autocomplete="current-password" class="form-input appearance-none rounded-none relative block w-full px-3 py-4 border border-gray-300 dark:border-gray-600 placeholder-gray-500 dark:placeholder-gray-400 rounded-b-lg focus:outline-none focus:ring-primary focus:border-primary focus:z-10 text-base" id="password" name="password" placeholder="Password" required="" type="password"/>
+                                <input autocomplete="current-password" class="form-input appearance-none rounded-none relative block w-full px-3 py-4 border border-gray-300 dark:border-gray-600 placeholder-gray-500 dark:placeholder-gray-400 rounded-b-lg focus:outline-none focus:ring-primary focus:border-primary focus:z-10 text-base" id="password" name="password" placeholder="Пароль" required="" type="password"/>
                             </div>
                         </div>
                         <p class="text-sm text-red-600 dark:text-red-500" id="form-error" style="display: none;">Invalid email or password.</p>  <!-- Оставили для ошибок -->
@@ -87,13 +87,13 @@
                             </div>
                             <div class="text-sm">
                                 <a class="font-medium text-primary hover:text-primary/80" href="#">
-                                    Forgot Password?
+                                    Забыли пароль?
                                 </a>
                             </div>
                         </div>
                         <div>
                             <button class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-base font-medium rounded-lg text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary" type="submit">
-                                Sign In
+                                Войти
                             </button>
                         </div>
                     </form>
@@ -109,8 +109,8 @@
         <footer class="bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-700">
             <div class="container mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center">
                 <p class="text-sm text-gray-500 dark:text-gray-400">
-                    Don't have an account?
-                    <a class="font-medium text-primary hover:text-primary/80" href="{% url 'register' %}">Create Account</a>
+                    У вас ещё нет учетной записи?
+                    <a class="font-medium text-primary hover:text-primary/80" href="{% url 'register' %}">Cоздать аккаунт</a>
                 </p>
             </div>
         </footer>

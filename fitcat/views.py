@@ -6,6 +6,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.db.models import Q
 
 from .data import MOTIVATIONAL_QUOTES
 from .forms import RegisterForm
@@ -229,9 +230,36 @@ def catalog(request):
 @login_required
 def exercises(request):
     sync_catalog_from_data()
-    exercises_qs = Exercise.objects.order_by("id")
+
+    q = (request.GET.get("q") or "").strip()
+    level = (request.GET.get("level") or "").strip()
+
+    exercises_qs = Exercise.objects.all()
+
+    # Поиск по названию/описанию (и по типу, если он есть)
+    if q:
+        exercises_qs = exercises_qs.filter(
+            Q(name__icontains=q) |
+            Q(description__icontains=q) |
+            Q(type__icontains=q)
+        )
+
+    # Фильтрация по уровню подготовки
+    # (в шаблоне значения: Beginner / Intermediate / Advanced)
+    if level:
+        exercises_qs = exercises_qs.filter(level__iexact=level)
+
+    exercises_qs = exercises_qs.order_by("id")
+
     selected_date = request.session.get("selected_date") or datetime.date.today().isoformat()
-    return render(request, 'fitcat/exercises.html', {'exercises': exercises_qs, 'selected_date': selected_date})
+
+    return render(request, 'fitcat/exercises.html', {
+        'exercises': exercises_qs,
+        'selected_date': selected_date,
+        'q': q,
+        'level': level,
+    })
+
 
 
 @login_required
@@ -245,9 +273,24 @@ def exercise_detail(request, pk: int):
 @login_required
 def foods(request):
     sync_catalog_from_data()
-    foods_qs = Food.objects.order_by("name")
+
+    q = (request.GET.get("q") or "").strip()
+
+    foods_qs = Food.objects.all()
+
+    if q:
+        foods_qs = foods_qs.filter(name__icontains=q)
+
+    foods_qs = foods_qs.order_by("name")
+
     selected_date = request.session.get("selected_date") or datetime.date.today().isoformat()
-    return render(request, 'fitcat/foods.html', {'foods': foods_qs, 'selected_date': selected_date})
+
+    return render(request, 'fitcat/foods.html', {
+        'foods': foods_qs,
+        'selected_date': selected_date,
+        'q': q,
+    })
+
 
 
 @login_required
