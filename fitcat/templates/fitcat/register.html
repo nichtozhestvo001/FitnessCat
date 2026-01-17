@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>FitCat - Tell Us About Yourself</title>
+    <title>FitCat - Расскажите Нам о Себе</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -64,21 +64,21 @@
         <main class="flex-grow container mx-auto px-6 py-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 <div class="w-full max-w-lg mx-auto">
-                    <h2 class="text-4xl font-bold mb-8 text-center lg:text-left">Tell Us About Yourself</h2>
+                    <h2 class="text-4xl font-bold mb-8 text-center lg:text-left">Расскажите Нам о Себе</h2>
                     <form class="space-y-6" method="post">
                         {% csrf_token %}
                         <!-- Добавлено: Поля для email и пароля -->
                         <div>
-                            <label class="block text-sm font-medium mb-1" for="email">Email</label>
-                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="email" name="email" placeholder="e.g. example@email.com" type="email" required/>
+                            <label class="block text-sm font-medium mb-1" for="email">Почта</label>
+                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="email" name="email" placeholder="example@email.com" type="email" required/>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1" for="password1">Password</label>
-                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="password1" name="password1" placeholder="Enter password" type="password" required/>
+                            <label class="block text-sm font-medium mb-1" for="password1">Пароль</label>
+                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="password1" name="password1" placeholder="41" type="password" required/>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1" for="password2">Confirm Password</label>
-                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="password2" name="password2" placeholder="Confirm password" type="password" required/>
+                            <label class="block text-sm font-medium mb-1" for="password2">Подтвердите пароль</label>
+                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="password2" name="password2" placeholder="41" type="password" required/>
                         </div>
                         {% if form.errors %}
                             <div class="text-red-600 dark:text-red-500 text-sm">
@@ -94,58 +94,58 @@
                         {% endif %}
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
-                                <label class="block text-sm font-medium mb-1" for="height">Height (cm)</label>
-                                <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="height" name="height" placeholder="e.g. 175" type="number" required/>
+                                <label class="block text-sm font-medium mb-1" for="height">Рост (см)</label>
+                                <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="height" name="height" placeholder="175" type="number" required/>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium mb-1" for="weight">Weight (kg)</label>
-                                <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="weight" name="weight" placeholder="e.g. 70" type="number" required/>
+                                <label class="block text-sm font-medium mb-1" for="weight">Вес (кг)</label>
+                                <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="weight" name="weight" placeholder="70" type="number" required/>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1" for="age">Age</label>
-                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="age" name="age" placeholder="e.g. 25" type="number" required/>
+                            <label class="block text-sm font-medium mb-1" for="age">Возраст</label>
+                            <input class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="age" name="age" placeholder="25" type="number" required/>
                         </div>
                         <div>
-                            <span class="block text-sm font-medium mb-2">Gender</span>
+                            <span class="block text-sm font-medium mb-2">Пол</span>
                             <div class="flex items-center gap-4">
                                 <label class="flex items-center cursor-pointer p-3 rounded-lg border border-primary/30 has-[:checked]:bg-primary/20 has-[:checked]:border-primary transition-colors w-full" for="male">
                                     <input class="form-radio h-5 w-5 text-primary focus:ring-primary mr-3 appearance-none rounded-full border-2 border-primary/50 checked:after:content-[''] checked:after:block checked:after:h-full checked:after:w-full checked:after:rounded-full" id="male" name="gender" type="radio" value="Мужской" checked/>
-                                    <span>Male</span>
+                                    <span>Мужчина</span>
                                 </label>
                                 <label class="flex items-center cursor-pointer p-3 rounded-lg border border-primary/30 has-[:checked]:bg-primary/20 has-[:checked]:border-primary transition-colors w-full" for="female">
                                     <input class="form-radio h-5 w-5 text-primary focus:ring-primary mr-3 appearance-none rounded-full border-2 border-primary/50 checked:after:content-[''] checked:after:block checked:after:h-full checked:after:w-full checked:after:rounded-full" id="female" name="gender" type="radio" value="Женский"/>
-                                    <span>Female</span>
+                                    <span>Женщина</span>
                                 </label>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1" for="goal">Goal</label>
+                            <label class="block text-sm font-medium mb-1" for="goal">Цель</label>
                             <select class="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 focus:ring-primary focus:border-primary transition-colors" id="goal" name="goal" required>
-                                <option value="Похудеть">Lose weight</option>
-                                <option value="Набрать мышцы">Gain muscle</option>
-                                <option value="Поддерживать форму">Maintain</option>
+                                <option value="Похудеть">Похудеть</option>
+                                <option value="Набрать мышцы">Набрать мышечную массу</option>
+                                <option value="Поддерживать форму">Поддерживать форму</option>
                             </select>
                         </div>
                         <div class="pt-4 flex justify-between items-center">
                             <button class="px-6 py-3 rounded-lg text-sm font-bold bg-primary/20 dark:bg-primary/30 text-primary hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors" type="button" onclick="window.history.back();">
-                                Back
+                                Назад
                             </button>
                             <button class="px-6 py-3 rounded-lg text-sm font-bold bg-primary text-white hover:opacity-90 transition-opacity" type="submit">
-                                Save and Continue
+                                Сохранить и Продолжить
                             </button>
                         </div>
                     </form>
                 </div>
                 <div class="hidden lg:flex flex-col items-center justify-center space-y-6">
                     <div class="w-full max-w-sm h-auto aspect-square bg-center bg-no-repeat bg-cover rounded-xl" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCEUx760JF0chS_6scu7fa-XAbIVzkdw8-HJKkhcThALryVb9WnpggMCuLf-JFBDlwzON5VMq0TfxE8jZoX4JPqt1zjOqA4spHvxTJz-7Bifpy1XkGsGFf85Titr2FNssU5-kKarOr8K2CsTxYXzp2GRoCt9RcHL0noHV204I-bkiH5s7A1Rvc8opKK4B5ne3N-UojhKqk3Jl0SFmixoBD0v0gnnEB-Xg-m28H5UoLQx6IGeTlbOqqY0h9lv8Pxh9ywQIOe7vy37I7x");'></div>
-                    <p class="text-lg text-center font-medium">Kitten will help calculate your plan!</p>
+                    <p class="text-lg text-center font-medium">Котенок поможет рассчитать ваш план!</p>
                 </div>
             </div>
         </main>
         <footer class="mt-auto py-4">
             <div class="container mx-auto px-6 text-center text-sm text-primary/60">
-                © 2026 FitCat. All rights reserved.
+                © 2026 FitCat. Все права защищены.
             </div>
         </footer>
     </div>
