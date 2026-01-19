@@ -127,8 +127,6 @@
           <div class="lg:col-span-2 bg-white dark:bg-gray-900/40 rounded-2xl shadow-md border border-primary/10 overflow-hidden">
             <div class="p-6 sm:p-8 border-b border-primary/10">
               <div class="flex items-center gap-4">
-                <img alt="Аватар котика" class="h-16 w-16 rounded-full object-cover ring-2 ring-primary/30"
-                     src="https://via.placeholder.com/128?text=Cat"/>
                 <div class="min-w-0">
                   <p class="text-sm text-gray-600 dark:text-gray-400">Прогресс</p>
                   <p class="text-2xl font-extrabold text-gray-900 dark:text-white">{{ progress }}%</p>
@@ -143,32 +141,173 @@
               <section>
                 <h2 class="text-2xl font-extrabold text-gray-900 dark:text-white mb-4">Питание на {{ selected_date }}</h2>
 
-                <div class="space-y-3">
-                  {% for t in nutrition_tasks %}
-                    <div class="flex items-center justify-between gap-4 rounded-xl bg-primary/5 dark:bg-primary/10 border border-primary/10 px-4 py-3">
-                      <form method="post" action="{% url 'toggle_nutrition_task' t.id %}">
-                        {% csrf_token %}
-                        <label class="flex items-center gap-3">
-                          <input class="h-5 w-5 rounded-full border-2 border-primary text-primary focus:ring-primary"
-                                 type="checkbox" onchange="this.form.submit()" {% if t.completed %}checked{% endif %}/>
-                          <span class="text-sm sm:text-base text-gray-800 dark:text-gray-200">
-                            {{ t.food.name }} <span class="text-gray-500 dark:text-gray-400">({{ t.food.calories }} ккал)</span>
-                          </span>
-                        </label>
-                      </form>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {% with meals=nutrition_by_meal %}
+                    <!-- Breakfast -->
+                    <div class="rounded-2xl border border-primary/10 bg-white/60 dark:bg-gray-900/30 p-4">
+                      <div class="flex items-baseline justify-between mb-3">
+                        <h3 class="text-lg font-extrabold">Завтрак</h3>
+                      </div>
 
-                      <form method="post" action="{% url 'delete_nutrition_task' t.id %}">
-                        {% csrf_token %}
-                        <button type="submit" class="text-xs font-extrabold text-red-500 hover:text-red-600 hover:underline">удалить</button>
-                      </form>
+                      <div class="space-y-3 min-h-[80px]" data-meal-dropzone="breakfast">
+                        {% for t in meals.breakfast %}
+                          <div class="meal-item grid grid-cols-[1fr_auto] items-center gap-3
+                                      rounded-xl bg-primary/5 dark:bg-primary/10 border border-primary/10
+                                      px-4 py-3 h-24 w-full overflow-hidden"
+                               draggable="true"
+                               data-task-id="{{ t.id }}">
+                              <div class="min-w-0">
+                                <form method="post" action="{% url 'toggle_nutrition_task' t.id %}">
+                                  {% csrf_token %}
+                                  <label class="flex items-center gap-3 min-w-0">
+                                    <input class="h-5 w-5 rounded-full border-2 border-primary text-primary focus:ring-primary"
+                                           type="checkbox" onchange="this.form.submit()" {% if t.completed %}checked{% endif %}/>
+                                      <span class="text-sm sm:text-base text-gray-800 dark:text-gray-200 min-w-0 leading-snug">
+                                        <span class="block break-words overflow-hidden" style="-webkit-line-clamp:2; display:-webkit-box; -webkit-box-orient:vertical;">
+                                          {{ t.food.name }}
+                                        </span>
+                                        <span class="block text-gray-500 dark:text-gray-400">
+                                          ({{ t.food.calories }} ккал)
+                                        </span>
+                                      </span>
+
+                                  </label>
+                                </form>
+                              </div>
+
+
+                           <form method="post" action="{% url 'delete_nutrition_task' t.id %}">
+                              {% csrf_token %}
+                              <button
+                                type="submit"
+                                class="inline-flex items-center justify-center h-7 w-7 rounded-full
+                                       text-red-500 hover:text-red-600
+                                       hover:bg-red-500/10 dark:hover:bg-red-500/15
+                                       transition"
+                                aria-label="Удалить блюдо"
+                                title="Удалить"
+                              >
+                                <span class="text-lg leading-none font-bold">×</span>
+                              </button>
+                            </form>
+
+                          </div>
+                        {% empty %}
+                          <div class="text-sm text-gray-600 dark:text-gray-300">Перетащи сюда блюда.</div>
+                        {% endfor %}
+                      </div>
                     </div>
-                  {% empty %}
-                    <div class="rounded-2xl border border-primary/10 bg-white/60 dark:bg-gray-900/30 p-6 text-center">
-                      <p class="text-gray-600 dark:text-gray-300">На эту дату нет задач по питанию.</p>
+
+                    <!-- Lunch -->
+                    <div class="rounded-2xl border border-primary/10 bg-white/60 dark:bg-gray-900/30 p-4">
+                      <div class="flex items-baseline justify-between mb-3">
+                        <h3 class="text-lg font-extrabold">Обед</h3>
+                      </div>
+
+                      <div class="space-y-3 min-h-[80px]" data-meal-dropzone="lunch">
+                        {% for t in meals.lunch %}
+                          <div class="meal-item grid grid-cols-[1fr_auto] items-center gap-3
+                                      rounded-xl bg-primary/5 dark:bg-primary/10 border border-primary/10
+                                      px-4 py-3 h-24 w-full overflow-hidden"
+                               draggable="true"
+                               data-task-id="{{ t.id }}">
+                              <div class="min-w-0">
+                                <form method="post" action="{% url 'toggle_nutrition_task' t.id %}">
+                                  {% csrf_token %}
+                                  <label class="flex items-center gap-3 min-w-0">
+                                    <input class="h-5 w-5 rounded-full border-2 border-primary text-primary focus:ring-primary"
+                                           type="checkbox" onchange="this.form.submit()" {% if t.completed %}checked{% endif %}/>
+                                    <span class="text-sm sm:text-base text-gray-800 dark:text-gray-200 min-w-0 leading-snug">
+                                      <span class="block break-words overflow-hidden" style="-webkit-line-clamp:2; display:-webkit-box; -webkit-box-orient:vertical;">
+                                        {{ t.food.name }}
+                                      </span>
+                                      <span class="block text-gray-500 dark:text-gray-400">
+                                        ({{ t.food.calories }} ккал)
+                                      </span>
+                                    </span>
+
+                                  </label>
+                                </form>
+                              </div>
+
+
+                              <form method="post" action="{% url 'delete_nutrition_task' t.id %}">
+                                {% csrf_token %}
+                                <button
+                                  type="submit"
+                                  class="inline-flex items-center justify-center h-7 w-7 rounded-full
+                                         text-red-500 hover:text-red-600
+                                         hover:bg-red-500/10 dark:hover:bg-red-500/15
+                                         transition"
+                                  aria-label="Удалить блюдо"
+                                  title="Удалить"
+                                >
+                                  <span class="text-lg leading-none font-bold">×</span>
+                                </button>
+                              </form>
+                          </div>
+                        {% empty %}
+                          <div class="text-sm text-gray-600 dark:text-gray-300">Перетащи сюда блюда.</div>
+                        {% endfor %}
+                      </div>
                     </div>
-                  {% endfor %}
+
+                    <!-- Dinner -->
+                    <div class="rounded-2xl border border-primary/10 bg-white/60 dark:bg-gray-900/30 p-4">
+                      <div class="flex items-baseline justify-between mb-3">
+                        <h3 class="text-lg font-extrabold">Ужин</h3>
+                      </div>
+
+                      <div class="space-y-3 min-h-[80px]" data-meal-dropzone="dinner">
+                        {% for t in meals.dinner %}
+                          <div class="meal-item grid grid-cols-[1fr_auto] items-center gap-3
+                                      rounded-xl bg-primary/5 dark:bg-primary/10 border border-primary/10
+                                      px-4 py-3 h-24 w-full overflow-hidden"
+                               draggable="true"
+                               data-task-id="{{ t.id }}">
+                            <div class="min-w-0">
+                              <form method="post" action="{% url 'toggle_nutrition_task' t.id %}">
+                                {% csrf_token %}
+                                <label class="flex items-center gap-3 min-w-0">
+                                  <input class="h-5 w-5 rounded-full border-2 border-primary text-primary focus:ring-primary"
+                                         type="checkbox" onchange="this.form.submit()" {% if t.completed %}checked{% endif %}/>
+                                    <span class="text-sm sm:text-base text-gray-800 dark:text-gray-200 min-w-0 leading-snug">
+                                      <span class="block break-words overflow-hidden" style="-webkit-line-clamp:2; display:-webkit-box; -webkit-box-orient:vertical;">
+                                        {{ t.food.name }}
+                                      </span>
+                                      <span class="block text-gray-500 dark:text-gray-400">
+                                        ({{ t.food.calories }} ккал)
+                                      </span>
+                                    </span>
+
+                                </label>
+                              </form>
+                            </div>
+
+                            <form method="post" action="{% url 'delete_nutrition_task' t.id %}">
+                              {% csrf_token %}
+                              <button
+                                type="submit"
+                                class="inline-flex items-center justify-center h-7 w-7 rounded-full
+                                       text-red-500 hover:text-red-600
+                                       hover:bg-red-500/10 dark:hover:bg-red-500/15
+                                       transition"
+                                aria-label="Удалить блюдо"
+                                title="Удалить"
+                              >
+                                <span class="text-lg leading-none font-bold">×</span>
+                              </button>
+                            </form>
+                          </div>
+                        {% empty %}
+                          <div class="text-sm text-gray-600 dark:text-gray-300">Перетащи сюда блюда.</div>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {% endwith %}
                 </div>
               </section>
+
 
               <!-- Training -->
               <section>
@@ -249,5 +388,105 @@
 
   </div>
 </div>
+<script>
+    (function () {
+      const root = document.documentElement;
+
+      const stored = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (stored === "dark" || (!stored && prefersDark)) {
+        root.classList.add("dark");
+      } else {
+        root.classList.remove("dark");
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const toggle = document.getElementById("themeToggle");
+        if (!toggle) return;
+
+        toggle.checked = root.classList.contains("dark");
+
+        toggle.addEventListener("change", () => {
+          if (toggle.checked) {
+            root.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+          } else {
+            root.classList.remove("dark");
+            localStorage.setItem("theme", "light");
+          }
+        });
+      });
+    })();
+  </script>
+<script>
+  (function () {
+    // --- CSRF helper (Django cookie) ---
+    function getCookie(name) {
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop().split(";").shift();
+    }
+    const csrfToken = getCookie("csrftoken");
+
+    // --- Drag & drop ---
+    let draggingTaskId = null;
+    let draggingEl = null;
+
+    document.querySelectorAll(".meal-item[draggable='true']").forEach((el) => {
+      el.addEventListener("dragstart", (e) => {
+        draggingTaskId = el.dataset.taskId;
+        draggingEl = el;
+        e.dataTransfer.effectAllowed = "move";
+        el.classList.add("opacity-60");
+      });
+
+      el.addEventListener("dragend", () => {
+        el.classList.remove("opacity-60");
+        draggingTaskId = null;
+        draggingEl = null;
+      });
+    });
+
+    document.querySelectorAll("[data-meal-dropzone]").forEach((zone) => {
+      zone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        zone.classList.add("ring-2", "ring-primary/40", "rounded-xl");
+      });
+
+      zone.addEventListener("dragleave", () => {
+        zone.classList.remove("ring-2", "ring-primary/40", "rounded-xl");
+      });
+
+      zone.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        zone.classList.remove("ring-2", "ring-primary/40", "rounded-xl");
+
+        if (!draggingTaskId || !draggingEl) return;
+
+        const mealType = zone.dataset.mealDropzone;
+
+        try {
+          const resp = await fetch(`/plan/move-food/${draggingTaskId}/`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+              "X-CSRFToken": csrfToken,
+              "X-Requested-With": "XMLHttpRequest",
+            },
+            body: new URLSearchParams({ meal_type: mealType }).toString(),
+          });
+
+          if (!resp.ok && resp.status !== 204) throw new Error("Bad response");
+
+          zone.appendChild(draggingEl);
+        } catch (err) {
+          window.location.reload();
+        }
+      });
+    });
+  })();
+</script>
+
 </body>
 </html>

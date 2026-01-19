@@ -12,6 +12,14 @@ class UserData(models.Model):
         max_length=20,
         choices=[('Похудеть', 'Похудеть'), ('Набрать мышцы', 'Набрать мышцы'), ('Поддерживать форму', 'Поддерживать форму')]
     )
+
+    avatar = models.ImageField(
+        upload_to='avatars/',
+        blank=True,
+        null=True,
+        default='avatars/default.png'
+    )
+
     streak = models.IntegerField(default=1)
     last_active = models.DateField(null=True)
 
@@ -55,14 +63,29 @@ class TrainingTask(models.Model):
 
 
 class NutritionTask(models.Model):
+    MEAL_BREAKFAST = "breakfast"
+    MEAL_LUNCH = "lunch"
+    MEAL_DINNER = "dinner"
+
+    MEAL_CHOICES = [
+        (MEAL_BREAKFAST, "Завтрак"),
+        (MEAL_LUNCH, "Обед"),
+        (MEAL_DINNER, "Ужин"),
+    ]
+
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     food = models.ForeignKey(Food, on_delete=models.CASCADE)
     date = models.DateField()
+    meal_type = models.CharField(
+        max_length=20,
+        choices=MEAL_CHOICES,
+        default=MEAL_LUNCH,
+        db_index=True,
+    )
     completed = models.BooleanField(default=False)
 
     class Meta:
         unique_together = ("user", "date", "food")
 
     def __str__(self):
-        return f"{self.user.username} - {self.food.name} ({self.date})"
-
+        return f"{self.user.username} - {self.food.name} [{self.meal_type}] ({self.date})"
