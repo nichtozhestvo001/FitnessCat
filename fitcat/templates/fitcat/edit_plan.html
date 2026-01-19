@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <title>Edit Plan - FitCat</title>
+  <title>Редактирование плана — FitCat</title>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -20,18 +20,23 @@
     }
   </script>
 </head>
+
 <body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
   <div class="min-h-screen flex items-center justify-center p-6">
     <div class="w-full max-w-lg bg-white dark:bg-gray-900 rounded-xl shadow-md p-6">
-      <h1 class="text-2xl font-bold mb-6">Edit Plan</h1>
+      <h1 class="text-2xl font-bold mb-6">Редактирование плана</h1>
 
       <form method="post" class="space-y-5">
         {% csrf_token %}
 
         <div>
           <label class="block font-medium mb-1">Дата</label>
-          <input type="date" name="date" value="{{ selected_date }}"
-                 class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800"/>
+          <input
+            type="date"
+            name="date"
+            value="{{ selected_date }}"
+            class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800"
+          />
         </div>
 
         <div>
@@ -44,71 +49,76 @@
         </div>
 
         <div>
-          <label class="block font-medium mb-1">Генерация</label>
+          <label class="block font-medium mb-1">Режим генерации</label>
           <select name="horizon" class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800">
-            <option value="1">Только один день</option>
+            <option value="1">Только на один день</option>
             <option value="7">На неделю вперёд</option>
           </select>
           <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
-            Перегенерация удалит текущие задачи и создаст новые.
+            Повторная генерация удалит текущие задачи и создаст новые.
           </p>
         </div>
 
-        <button type="submit" class="w-full bg-primary text-white font-bold py-3 rounded-lg hover:opacity-90 transition">
-          Save & regenerate
+        <button
+          type="submit"
+          class="w-full bg-primary text-white font-bold py-3 rounded-lg hover:opacity-90 transition"
+        >
+          Сохранить и сгенерировать заново
         </button>
 
-        <a href="{% url 'home' %}?date={{ selected_date }}" class="block text-center text-primary font-semibold hover:underline">
-          Back to Home
+        <a
+          href="{% url 'home' %}?date={{ selected_date }}"
+          class="block text-center text-primary font-semibold hover:underline"
+        >
+          Вернуться на главную
         </a>
       </form>
     </div>
   </div>
-<script>
-  (function () {
-    const STORAGE_KEY = "theme"; // "dark" | "light"
-    const root = document.documentElement;
 
-    function applyTheme(theme) {
-      if (theme === "dark") root.classList.add("dark");
-      else root.classList.remove("dark");
-    }
+  <script>
+    (function () {
+      const STORAGE_KEY = "theme"; // "dark" | "light"
+      const root = document.documentElement;
 
-    // 1) initial theme
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "dark" || saved === "light") {
-      applyTheme(saved);
-    } else {
-      // если пользователь не выбирал — берём системную
-      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      applyTheme(prefersDark ? "dark" : "light");
-    }
+      function applyTheme(theme) {
+        if (theme === "dark") root.classList.add("dark");
+        else root.classList.remove("dark");
+      }
 
-    // 2) bind toggle (если есть на странице)
-    const toggle =
-      document.querySelector('[data-theme-toggle]') ||
-      document.getElementById("theme-toggle") ||
-      document.querySelector('input[name="theme_toggle"]');
+      // 1) initial theme
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === "dark" || saved === "light") {
+        applyTheme(saved);
+      } else {
+        // если пользователь не выбирал — берём системную
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(prefersDark ? "dark" : "light");
+      }
 
-    if (toggle) {
-      // синхронизируем положение переключателя с текущей темой
-      toggle.checked = root.classList.contains("dark");
+      // 2) bind toggle (если есть на странице)
+      const toggle =
+        document.querySelector('[data-theme-toggle]') ||
+        document.getElementById("theme-toggle") ||
+        document.querySelector('input[name="theme_toggle"]');
 
-      toggle.addEventListener("change", () => {
-        const next = toggle.checked ? "dark" : "light";
-        applyTheme(next);
-        localStorage.setItem(STORAGE_KEY, next);
-      });
-    }
+      if (toggle) {
+        // синхронизируем положение переключателя с текущей темой
+        toggle.checked = root.classList.contains("dark");
 
-    // 3) если тема не сохранена, и пользователь меняет системную — обновляемся
-    if (!saved && window.matchMedia) {
-      const mq = window.matchMedia("(prefers-color-scheme: dark)");
-      mq.addEventListener?.("change", (e) => applyTheme(e.matches ? "dark" : "light"));
-    }
-  })();
-</script>
+        toggle.addEventListener("change", () => {
+          const next = toggle.checked ? "dark" : "light";
+          applyTheme(next);
+          localStorage.setItem(STORAGE_KEY, next);
+        });
+      }
 
+      // 3) если тема не сохранена, и пользователь меняет системную — обновляемся
+      if (!saved && window.matchMedia) {
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
+        mq.addEventListener?.("change", (e) => applyTheme(e.matches ? "dark" : "light"));
+      }
+    })();
+  </script>
 </body>
 </html>
-
