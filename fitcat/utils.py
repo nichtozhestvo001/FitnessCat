@@ -1,3 +1,4 @@
+from .models import DayPlanSeed
 import datetime
 import random
 
@@ -76,10 +77,14 @@ def sync_catalog_from_data():
     # Удаляем упражнения, которых больше нет в data.py
     Exercise.objects.exclude(name__in=data_ex_names).delete()
 
+def _get_day_seed(user_id: int, day: datetime.date) -> str:
+    obj, _ = DayPlanSeed.objects.get_or_create(user_id=user_id, date=day, defaults={"seed": "0"})
+    return obj.seed
+
+
 def _rng_for_user_date(user_id: int, day: datetime.date) -> random.Random:
-    # Дет-ерминированная "случайность": у одного юзера на одну дату будет один и тот же план,
-    # но на другую дату — другой.
-    seed = f"{user_id}:{day.isoformat()}"
+    seed_extra = _get_day_seed(user_id, day)
+    seed = f"{user_id}:{day.isoformat()}:{seed_extra}"
     return random.Random(seed)
 
 
@@ -195,14 +200,24 @@ def ensure_tasks_for_date(user, user_data, day: datetime.date):
 
 
 def regenerate_tasks(user, user_data, start_day: datetime.date, days: int = 1):
-    """
-    Удаляет и пересоздаёт план на диапазон дней.
-    """
     for i in range(days):
         day = start_day + datetime.timedelta(days=i)
+
+        # 1) меняем seed
+        new_seed = f"{datetime.datetime.utcnow().timestamp()}:{random.randint(1, 10**9)}"
+        DayPlanSeed.objects.update_or_create(
+            user=user,
+            date=day,
+            defaults={"seed": new_seed},
+        )
+
+        # 2) удаляем старые задачи
         NutritionTask.objects.filter(user=user, date=day).delete()
         TrainingTask.objects.filter(user=user, date=day).delete()
+
+        # 3) создаём новые (уже с новым seed)
         ensure_tasks_for_date(user, user_data, day)
+
 
 
 def calc_progress(user, day: datetime.date) -> int:
