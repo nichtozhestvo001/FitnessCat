@@ -91,7 +91,15 @@
                 <div class="flex items-center gap-3 sm:gap-5">
 
                     <button class="relative" aria-label="Профиль">
-                        <img alt="Аватар пользователя" class="h-10 w-10 rounded-full object-cover ring-2 ring-primary/30 hover:ring-primary/50 transition-all" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=387&q=80"/>
+<img
+  alt="Аватар пользователя"
+  class="h-10 w-10 rounded-full object-cover ring-2 ring-primary/30 hover:ring-primary/50 transition-all"
+  src="{% if user_data.avatar and user_data.avatar.name %}
+           {{ user_data.avatar.url }}
+       {% else %}
+           /media/avatars/default.png
+       {% endif %}"
+/>
                     </button>
                 </div>
             </div>
@@ -172,6 +180,50 @@
 
     </div>
 </div>
+<script>
+  (function () {
+    const STORAGE_KEY = "theme"; // "dark" | "light"
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      if (theme === "dark") root.classList.add("dark");
+      else root.classList.remove("dark");
+    }
+
+    // 1) initial theme
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "dark" || saved === "light") {
+      applyTheme(saved);
+    } else {
+      // если пользователь не выбирал — берём системную
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(prefersDark ? "dark" : "light");
+    }
+
+    // 2) bind toggle (если есть на странице)
+    const toggle =
+      document.querySelector('[data-theme-toggle]') ||
+      document.getElementById("theme-toggle") ||
+      document.querySelector('input[name="theme_toggle"]');
+
+    if (toggle) {
+      // синхронизируем положение переключателя с текущей темой
+      toggle.checked = root.classList.contains("dark");
+
+      toggle.addEventListener("change", () => {
+        const next = toggle.checked ? "dark" : "light";
+        applyTheme(next);
+        localStorage.setItem(STORAGE_KEY, next);
+      });
+    }
+
+    // 3) если тема не сохранена, и пользователь меняет системную — обновляемся
+    if (!saved && window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      mq.addEventListener?.("change", (e) => applyTheme(e.matches ? "dark" : "light"));
+    }
+  })();
+</script>
 
 </body>
 </html>

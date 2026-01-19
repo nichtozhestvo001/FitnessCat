@@ -9,7 +9,7 @@ from django.urls import reverse
 from django.db.models import Q
 
 from .data import MOTIVATIONAL_QUOTES
-from .forms import RegisterForm
+from .forms import RegisterForm, AvatarForm
 from .models import UserData, Food, Exercise, NutritionTask, TrainingTask
 from .utils import (
     calculate_bmi,
@@ -83,15 +83,12 @@ def register(request):
 def home(request):
     user_data = get_object_or_404(UserData, user=request.user)
 
-    # Синхронизируем каталог (можно расширять data.py — БД подтянется)
     sync_catalog_from_data()
 
     today = datetime.date.today()
-    # дата может прийти из GET, либо храниться в сессии
     day = _parse_date(request.GET.get("date")) or _parse_date(request.session.get("selected_date")) or today
     request.session["selected_date"] = day.isoformat()
 
-    # Если плана на эту дату нет — сгенерируем
     ensure_tasks_for_date(request.user, user_data, day)
 
     nutrition_tasks = NutritionTask.objects.filter(
@@ -116,10 +113,11 @@ def home(request):
         'quote': quote,
         'streak': streak,
         'progress': progress,
-        'days_left': 7,  # прототип
+        'days_left': 7,
         'selected_date': day.isoformat(),
         'prev_date': prev_date,
         'next_date': next_date,
+        'user_data': user_data,  # полезно для аватара в шапке, если используешь
     })
 
 
@@ -193,9 +191,6 @@ def add_exercise_to_day(request, exercise_id: int):
 
 @login_required
 def edit_plan(request):
-    """
-    Смена цели + генерация плана на выбранную дату.
-    """
     user_data = get_object_or_404(UserData, user=request.user)
 
     today = datetime.date.today()
@@ -224,7 +219,8 @@ def edit_plan(request):
 
 @login_required
 def catalog(request):
-    return render(request, 'fitcat/catalog.html')
+    user_data = get_object_or_404(UserData, user=request.user)
+    return render(request, 'fitcat/catalog.html', {'user_data': user_data})
 
 
 @login_required
@@ -236,7 +232,6 @@ def exercises(request):
 
     exercises_qs = Exercise.objects.all()
 
-    # Поиск по названию/описанию (и по типу, если он есть)
     if q:
         exercises_qs = exercises_qs.filter(
             Q(name__icontains=q) |
@@ -244,22 +239,21 @@ def exercises(request):
             Q(type__icontains=q)
         )
 
-    # Фильтрация по уровню подготовки
-    # (в шаблоне значения: Beginner / Intermediate / Advanced)
     if level:
         exercises_qs = exercises_qs.filter(level__iexact=level)
 
     exercises_qs = exercises_qs.order_by("id")
 
     selected_date = request.session.get("selected_date") or datetime.date.today().isoformat()
+    user_data = get_object_or_404(UserData, user=request.user)
 
     return render(request, 'fitcat/exercises.html', {
         'exercises': exercises_qs,
         'selected_date': selected_date,
         'q': q,
         'level': level,
+        'user_data': user_data,
     })
-
 
 
 @login_required
@@ -267,7 +261,8 @@ def exercise_detail(request, pk: int):
     sync_catalog_from_data()
     ex = get_object_or_404(Exercise, pk=pk)
     selected_date = request.session.get("selected_date") or datetime.date.today().isoformat()
-    return render(request, 'fitcat/exercise_detail.html', {'ex': ex, 'selected_date': selected_date})
+    user_data = get_object_or_404(UserData, user=request.user)
+    return render(request, 'fitcat/exercise_detail.html', {'ex': ex, 'selected_date': selected_date, 'user_data': user_data})
 
 
 @login_required
@@ -284,13 +279,14 @@ def foods(request):
     foods_qs = foods_qs.order_by("name")
 
     selected_date = request.session.get("selected_date") or datetime.date.today().isoformat()
+    user_data = get_object_or_404(UserData, user=request.user)
 
     return render(request, 'fitcat/foods.html', {
         'foods': foods_qs,
         'selected_date': selected_date,
         'q': q,
+        'user_data': user_data,
     })
-
 
 
 @login_required
@@ -298,7 +294,21 @@ def profile(request):
     user_data = get_object_or_404(UserData, user=request.user)
     bmi = calculate_bmi(user_data.height, user_data.weight)
     streak = request.session.get('streak', user_data.streak)
-    return render(request, 'fitcat/profile.html', {'user_data': user_data, 'bmi': bmi, 'streak': streak})
+
+    if request.method == 'POST':
+        form = AvatarForm(request.POST, request.FILES, instance=user_data)
+        if form.is_valid():
+            form.save()
+            return redirect('profile')
+    else:
+        form = AvatarForm(instance=user_data)
+
+    return render(request, 'fitcat/profile.html', {
+        'user_data': user_data,
+        'bmi': bmi,
+        'streak': streak,
+        'form': form,
+    })
 
 
 def logout_view(request):

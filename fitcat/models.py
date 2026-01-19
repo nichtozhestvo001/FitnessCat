@@ -12,6 +12,14 @@ class UserData(models.Model):
         max_length=20,
         choices=[('Похудеть', 'Похудеть'), ('Набрать мышцы', 'Набрать мышцы'), ('Поддерживать форму', 'Поддерживать форму')]
     )
+
+    avatar = models.ImageField(
+        upload_to='avatars/',
+        blank=True,
+        null=True,
+        default='avatars/default.png'
+    )
+
     streak = models.IntegerField(default=1)
     last_active = models.DateField(null=True)
 
@@ -65,4 +73,3 @@ class NutritionTask(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.food.name} ({self.date})"
-
