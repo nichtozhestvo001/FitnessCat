@@ -247,5 +247,36 @@
 
   </div>
 </div>
+<script>
+    (function () {
+      const root = document.documentElement;
+
+      const stored = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (stored === "dark" || (!stored && prefersDark)) {
+        root.classList.add("dark");
+      } else {
+        root.classList.remove("dark");
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const toggle = document.getElementById("themeToggle");
+        if (!toggle) return;
+
+        toggle.checked = root.classList.contains("dark");
+
+        toggle.addEventListener("change", () => {
+          if (toggle.checked) {
+            root.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+          } else {
+            root.classList.remove("dark");
+            localStorage.setItem("theme", "light");
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
