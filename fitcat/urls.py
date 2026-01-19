@@ -23,6 +23,9 @@ urlpatterns = [
     path('plan/delete-food/<int:task_id>/', views.delete_nutrition_task, name='delete_nutrition_task'),
     path('plan/delete-ex/<int:task_id>/', views.delete_training_task, name='delete_training_task'),
 
+    path('plan/move-food/<int:task_id>/', views.move_nutrition_task, name='move_nutrition_task'),
+
     path('profile/', views.profile, name='profile'),
     path('logout/', views.logout_view, name='logout'),
+
 ]

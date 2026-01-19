@@ -91,9 +91,15 @@ def home(request):
 
     ensure_tasks_for_date(request.user, user_data, day)
 
-    nutrition_tasks = NutritionTask.objects.filter(
+    nutrition_qs = NutritionTask.objects.filter(
         user=request.user, date=day
     ).select_related("food").order_by("id")
+
+    nutrition_by_meal = {
+        NutritionTask.MEAL_BREAKFAST: nutrition_qs.filter(meal_type=NutritionTask.MEAL_BREAKFAST),
+        NutritionTask.MEAL_LUNCH: nutrition_qs.filter(meal_type=NutritionTask.MEAL_LUNCH),
+        NutritionTask.MEAL_DINNER: nutrition_qs.filter(meal_type=NutritionTask.MEAL_DINNER),
+    }
 
     training_tasks = TrainingTask.objects.filter(
         user=request.user, date=day
@@ -108,7 +114,7 @@ def home(request):
     next_date = (day + datetime.timedelta(days=1)).isoformat()
 
     return render(request, 'fitcat/home.html', {
-        'nutrition_tasks': nutrition_tasks,
+        'nutrition_by_meal': nutrition_by_meal,
         'training_tasks': training_tasks,
         'quote': quote,
         'streak': streak,
@@ -138,6 +144,26 @@ def toggle_training_task(request, task_id: int):
     task = get_object_or_404(TrainingTask, id=task_id, user=request.user)
     task.completed = not task.completed
     task.save(update_fields=["completed"])
+    return redirect(f"{reverse('home')}?date={task.date.isoformat()}")
+
+@login_required
+def move_nutrition_task(request, task_id: int):
+    if request.method != "POST":
+        return redirect("home")
+
+    task = get_object_or_404(NutritionTask, id=task_id, user=request.user)
+
+    meal_type = (request.POST.get("meal_type") or "").strip()
+    allowed = {NutritionTask.MEAL_BREAKFAST, NutritionTask.MEAL_LUNCH, NutritionTask.MEAL_DINNER}
+    if meal_type not in allowed:
+        return redirect(f"{reverse('home')}?date={task.date.isoformat()}")
+
+    task.meal_type = meal_type
+    task.save(update_fields=["meal_type"])
+
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        return render(request, "fitcat/_empty.html", status=204)
+
     return redirect(f"{reverse('home')}?date={task.date.isoformat()}")
 
 
@@ -170,8 +196,12 @@ def add_food_to_day(request, food_id: int):
     day = _parse_date(request.POST.get("date")) or _parse_date(request.session.get("selected_date")) or datetime.date.today()
 
     food = get_object_or_404(Food, id=food_id)
-    NutritionTask.objects.get_or_create(user=request.user, date=day, food=food)
-
+    NutritionTask.objects.get_or_create(
+        user=request.user,
+        date=day,
+        food=food,
+        defaults={"meal_type": NutritionTask.MEAL_LUNCH},
+    )
     return redirect(f"{reverse('home')}?date={day.isoformat()}")
 
 

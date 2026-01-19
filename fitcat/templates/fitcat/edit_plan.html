@@ -29,13 +29,13 @@
         {% csrf_token %}
 
         <div>
-          <label class="block font-medium mb-1">Date</label>
+          <label class="block font-medium mb-1">Дата</label>
           <input type="date" name="date" value="{{ selected_date }}"
                  class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800"/>
         </div>
 
         <div>
-          <label class="block font-medium mb-1">Goal</label>
+          <label class="block font-medium mb-1">Цель</label>
           <select name="goal" class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800">
             <option value="Похудеть" {% if user_data.goal == "Похудеть" %}selected{% endif %}>Похудеть</option>
             <option value="Набрать мышцы" {% if user_data.goal == "Набрать мышцы" %}selected{% endif %}>Набрать мышцы</option>
@@ -44,10 +44,10 @@
         </div>
 
         <div>
-          <label class="block font-medium mb-1">Regenerate</label>
+          <label class="block font-medium mb-1">Генерация</label>
           <select name="horizon" class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800">
-            <option value="1">Only this day</option>
-            <option value="7">This day + 6 days</option>
+            <option value="1">Только один день</option>
+            <option value="7">На неделю вперёд</option>
           </select>
           <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
             Перегенерация удалит текущие задачи и создаст новые.

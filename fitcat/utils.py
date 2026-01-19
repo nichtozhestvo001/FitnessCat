@@ -111,15 +111,66 @@ def _pick_exercises(goal: str, day: datetime.date, user_id: int, limit: int = 3)
 
 
 def _pick_foods(goal: str, day: datetime.date, user_id: int, limit: int = 3):
+    """
+    Старое API оставляем, но дальше его не используем напрямую.
+    """
+    rng = _rng_for_user_date(user_id, day)
+    foods = list(Food.objects.all())
+    rng.shuffle(foods)
+    return foods[:limit]
+
+
+def _pick_foods_for_target(goal: str, day: datetime.date, user_id: int, target: int, max_items: int = 5):
     rng = _rng_for_user_date(user_id, day)
     foods = list(Food.objects.all())
     if not foods:
         return []
 
-    # Для прототипа: просто случайный набор, но можно примитивно учитывать цель:
-    # похудеть -> меньше калорий; мышцы -> больше белка (нет макросов), поэтому оставляем просто случайно
+    # Для стабильности результата
     rng.shuffle(foods)
-    return foods[:limit]
+
+    best = []
+    best_diff = 10**9
+    attempts = 250
+    n = len(foods)
+
+    for _ in range(attempts):
+        k = rng.randint(1, min(max_items, n))
+        # случайная комбинация без повторов
+        combo = rng.sample(foods, k=k)
+        total = sum(f.calories for f in combo)
+        diff = abs(total - target)
+
+        if diff < best_diff or (diff == best_diff and len(combo) < len(best)):
+            best = combo
+            best_diff = diff
+
+            if best_diff <= 10:
+                break
+
+    best_total = sum(f.calories for f in best)
+    if len(best) < max_items:
+        remaining = [f for f in foods if f not in best]
+        remaining.sort(key=lambda f: abs((best_total + f.calories) - target))
+        for f in remaining:
+            if len(best) >= max_items:
+                break
+            candidate_total = best_total + f.calories
+            cand_diff = abs(candidate_total - target)
+            if cand_diff <= best_diff:
+                best.append(f)
+                best_total = candidate_total
+                best_diff = cand_diff
+
+    return best[:max_items]
+
+
+def pick_daily_meals(goal: str, day: datetime.date, user_id: int):
+    return {
+        NutritionTask.MEAL_BREAKFAST: _pick_foods_for_target(goal, day, user_id, target=500, max_items=5),
+        NutritionTask.MEAL_LUNCH: _pick_foods_for_target(goal, day, user_id, target=800, max_items=5),
+        NutritionTask.MEAL_DINNER: _pick_foods_for_target(goal, day, user_id, target=700, max_items=5),
+    }
 
 
 def ensure_tasks_for_date(user, user_data, day: datetime.date):
@@ -129,8 +180,15 @@ def ensure_tasks_for_date(user, user_data, day: datetime.date):
     if NutritionTask.objects.filter(user=user, date=day).exists() or TrainingTask.objects.filter(user=user, date=day).exists():
         return
 
-    for food in _pick_foods(user_data.goal, day, user.id, limit=3):
-        NutritionTask.objects.get_or_create(user=user, date=day, food=food)
+    meals = pick_daily_meals(user_data.goal, day, user.id)
+    for meal_type, foods in meals.items():
+        for food in foods:
+            NutritionTask.objects.get_or_create(
+                user=user,
+                date=day,
+                food=food,
+                defaults={"meal_type": meal_type},
+            )
 
     for ex in _pick_exercises(user_data.goal, day, user.id, limit=3):
         TrainingTask.objects.get_or_create(user=user, date=day, exercise=ex)
